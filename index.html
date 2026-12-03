@@ -8,479 +8,127 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="BMI Tracker">
-<link rel="manifest" href="./manifest.json">
 
-<!-- Browser tab favicon -->
+<link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-
-<!-- iPhone and iPad home screen icon -->
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+
 <title>Weight & BMI Tracker</title>
 
 <style>
-:root {
-  --bg:#f5f7fb;
-  --card:#fff;
-  --text:#172033;
-  --muted:#718096;
-  --line:#e6eaf1;
-  --blue:#4263eb;
-  --green:#16865b;
-  --red:#b4232e;
-  --shadow:0 8px 28px rgba(25,42,70,.06);
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#718096;--line:#e6eaf1;--blue:#4263eb;--green:#16865b;--red:#b4232e;--shadow:0 8px 28px rgba(25,42,70,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}
+button.secondary{background:#eef1f6;color:#263248}
+button.danger{background:#fff0f0;color:var(--red)}
+button:disabled{opacity:.55;cursor:wait}
+input{display:block;min-width:0;max-width:100%;width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);font-size:16px;line-height:1.3}
+input[type="date"],input[type="datetime-local"]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;max-width:100%;font-size:16px}
+html,body{width:100%;min-width:0;overflow-x:hidden}
+.app{width:100%;min-width:0;max-width:1100px;margin:auto;padding:16px 12px 36px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:21px;margin:0}
+h2{font-size:16px;margin:0}
+.subtitle,.muted{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.icon-button{width:42px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;flex:0 0 42px}
+.icon-button svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-button.danger{color:var(--red)}
+.icon-button:focus-visible{outline:3px solid #9db0ff;outline-offset:2px}
+.status{padding:11px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12px;margin-bottom:15px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.profile{padding:14px;margin-bottom:15px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}
+.metric{padding:13px;min-width:0}
+.metric label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.value{font-size:24px;font-weight:750;margin-top:8px;overflow-wrap:anywhere}
+.bmi .value{color:var(--blue)}
+.lowkey{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:0 2px 18px}
+.lowkey strong{color:#536176}
+.panel{padding:14px;margin-bottom:14px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.chart-wrap{height:240px;min-width:0}
+canvas{width:100%;height:100%;display:block}
+.add-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.field{display:grid;gap:6px}
+.field label{font-size:11px;color:var(--muted);font-weight:700}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:540px}
+th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{font-size:11px;color:var(--muted)}
+.row-actions{display:flex;gap:5px}
+.row-actions button{padding:6px 9px;font-size:11px}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#0008;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:#fff;padding:23px;border-radius:17px;width:min(430px,100%);max-height:90vh;overflow:auto}
+.modal-box h2{margin-bottom:7px}
+.modal-box p{color:var(--muted);font-size:13px}
+.modal-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px;width:100%}
+.modal-fields .field{min-width:0;width:100%}
+.modal-fields .field input{width:100%;min-width:0;max-width:100%;display:block}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.hidden{display:none!important}
+.auth-screen.hidden{display:none!important}
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg)}
+.auth-card{width:min(420px,100%);padding:28px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);text-align:center}
+.auth-card h1{font-size:23px;margin:0 0 8px}
+.auth-card p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 22px}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#263248;border:1px solid #d5dbe5;padding:12px 16px}
+.google-btn svg{width:19px;height:19px}
+.auth-note{font-size:11px!important;margin:16px 0 0!important}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+
+@media(min-width:700px){
+  .app{padding:25px 22px 45px}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .metric{padding:17px}
+  .value{font-size:28px}
+  .panel{padding:19px;margin-bottom:16px}
+  .chart-wrap{height:280px}
 }
-
-* { box-sizing:border-box; }
-
-html,body {
-  width:100%;
-  min-width:0;
-  overflow-x:hidden;
+@media(max-width:380px){
+  .app{padding-left:10px;padding-right:10px}
+  .actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:6px}
+  .icon-button{width:100%;min-width:0;height:40px;flex-basis:auto}
+  h1{font-size:19px}
+  .lowkey{gap:8px 14px}
 }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-}
-
-button,input { font:inherit; }
-
-button {
-  border:0;
-  border-radius:10px;
-  padding:10px 14px;
-  background:var(--blue);
-  color:#fff;
-  font-weight:650;
-  cursor:pointer;
-}
-
-button.secondary {
-  background:#eef1f6;
-  color:#263248;
-}
-
-button.danger {
-  background:#fff0f0;
-  color:var(--red);
-}
-
-button:disabled {
-  opacity:.55;
-  cursor:wait;
-}
-
-/* Prevent iOS Safari automatic zoom when focusing inputs */
-input {
-  display:block;
-  min-width:0;
-  max-width:100%;
-  width:100%;
-  padding:11px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:#fff;
-  color:var(--text);
-  font-size:16px;
-  line-height:1.3;
-}
-
-input[type="date"],
-input[type="datetime-local"] {
-  -webkit-appearance:none;
-  appearance:none;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  font-size:16px;
-}
-
-.app {
-  width:100%;
-  min-width:0;
-  max-width:1100px;
-  margin:auto;
-  padding:16px 12px 36px;
-}
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:20px;
-}
-
-h1 {
-  font-size:21px;
-  margin:0;
-}
-
-h2 {
-  font-size:16px;
-  margin:0;
-}
-
-.subtitle,.muted {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.actions {
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-}
-
-/* Icon-only action buttons */
-.icon-button {
-  width:42px;
-  height:42px;
-  padding:0;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:11px;
-  flex:0 0 42px;
-}
-
-.icon-button svg {
-  width:19px;
-  height:19px;
-  display:block;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.icon-button.danger {
-  color:var(--red);
-}
-
-.icon-button:focus-visible {
-  outline:3px solid #9db0ff;
-  outline-offset:2px;
-}
-
-.status {
-  padding:11px 14px;
-  border-radius:10px;
-  background:#fff;
-  border:1px solid var(--line);
-  font-size:12px;
-  margin-bottom:15px;
-}
-
-.card,.panel {
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:16px;
-  box-shadow:var(--shadow);
-}
-
-.profile {
-  padding:14px;
-  margin-bottom:15px;
-}
-
-/* Mobile-first dashboard */
-.metrics {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-  margin-bottom:14px;
-}
-
-.metric {
-  padding:13px;
-  min-width:0;
-}
-
-.metric label {
-  color:var(--muted);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.07em;
-  text-transform:uppercase;
-}
-
-.value {
-  font-size:24px;
-  font-weight:750;
-  margin-top:8px;
-  overflow-wrap:anywhere;
-}
-
-.bmi .value {
-  color:var(--blue);
-}
-
-.lowkey {
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font-size:12px;
-  margin:0 2px 18px;
-}
-
-.lowkey strong {
-  color:#536176;
-}
-
-.panel {
-  padding:14px;
-  margin-bottom:14px;
-  min-width:0;
-}
-
-.panel-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:15px;
-}
-
-.chart-wrap {
-  height:240px;
-  min-width:0;
-}
-
-canvas {
-  width:100%;
-  height:100%;
-  display:block;
-}
-
-.add-grid {
-  display:grid;
-  grid-template-columns:1fr;
-  gap:12px;
-  align-items:end;
-}
-
-.add-grid button {
-  width:100%;
-}
-
-.field {
-  display:grid;
-  gap:6px;
-  min-width:0;
-}
-
-.field label {
-  font-size:11px;
-  color:var(--muted);
-  font-weight:700;
-}
-
-.table-tools {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.table-tools input {
-  width:auto;
-  min-width:150px;
-}
-
-.table-scroll {
-  overflow-x:auto;
-}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:540px;
-}
-
-th,td {
-  padding:12px 9px;
-  text-align:left;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
-}
-
-th {
-  font-size:11px;
-  color:var(--muted);
-}
-
-.row-actions {
-  display:flex;
-  gap:5px;
-}
-
-.row-actions button {
-  padding:6px 9px;
-  font-size:11px;
-}
-
-.empty {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-}
-
-.modal {
-  position:fixed;
-  inset:0;
-  background:#0008;
-  z-index:10;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-}
-
-.modal.show {
-  display:flex;
-}
-
-.modal-box {
-  background:#fff;
-  padding:23px;
-  border-radius:17px;
-  width:min(430px,100%);
-  max-height:90vh;
-  overflow:auto;
-}
-
-.modal-box h2 {
-  margin-bottom:7px;
-}
-
-.modal-box p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-/* All profile fields have exactly the same width */
-.modal-fields {
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:12px;
-  margin-top:18px;
-  width:100%;
-}
-
-.modal-fields .field {
-  min-width:0;
-  width:100%;
-}
-
-.modal-fields .field input {
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  display:block;
-}
-
-.modal-actions {
-  display:flex;
-  justify-content:flex-end;
-  gap:8px;
-  margin-top:20px;
-}
-
-.hidden {
-  display:none!important;
-}
-
-footer {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:22px;
-}
-
-/* Tablet and desktop */
-@media(min-width:700px) {
-  .app {
-    padding:25px 22px 45px;
-  }
-
-  .metrics {
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:13px;
-  }
-
-  .metric {
-    padding:17px;
-  }
-
-  .value {
-    font-size:28px;
-  }
-
-  .panel {
-    padding:19px;
-    margin-bottom:16px;
-  }
-
-  .chart-wrap {
-    height:280px;
-  }
-
-  .add-grid {
-    grid-template-columns:1fr auto;
-  }
-
-  .add-grid button {
-    width:auto;
-  }
-}
-
-/* Very small phones */
-@media(max-width:380px) {
-  .app {
-    padding-left:10px;
-    padding-right:10px;
-  }
-
-  .actions {
-    display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    width:100%;
-    gap:6px;
-  }
-
-  .icon-button {
-    width:100%;
-    min-width:0;
-    height:40px;
-    flex-basis:auto;
-  }
-
-  h1 {
-    font-size:19px;
-  }
-
-  .lowkey {
-    gap:8px 14px;
-  }
-}
-
-@media(min-width:381px) and (max-width:699px) {
-  .actions {
-    display:flex;
-    flex-wrap:wrap;
-  }
+@media(min-width:381px) and (max-width:699px){
+  .actions{display:flex;flex-wrap:wrap}
 }
 </style>
 </head>
 
 <body>
-<div class="app">
+
+<!-- GOOGLE SIGN-IN SCREEN -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div style="font-size:38px;margin-bottom:12px">⚖️</div>
+    <h1>Weight &amp; BMI Tracker</h1>
+    <p>Sign in with your Google account to securely access your personal weight records across devices.</p>
+
+    <button class="google-btn" id="googleSignInBtn" type="button">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.92c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.95c4.47-4.13 7.13-10.21 7.13-17.6z"/>
+        <path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.98-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.85l-7.66-5.95c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      Continue with Google
+    </button>
+
+    <p class="auth-note">Your records are private to your signed-in account.</p>
+    <div class="muted" id="authMessage" role="status" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app hidden" id="appShell">
 
 <header>
   <div>
@@ -489,66 +137,33 @@ footer {
   </div>
 
   <div class="actions">
-
-    <button class="secondary icon-button"
-      id="profileBtn" type="button"
-      title="Edit Profile" aria-label="Edit Profile">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 20h9"/>
-        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
-      </svg>
+    <button class="secondary icon-button" id="profileBtn" type="button" title="Edit Profile" aria-label="Edit Profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
     </button>
 
-    <button class="secondary icon-button"
-      id="csvBtn" type="button"
-      title="Export CSV" aria-label="Export CSV">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3v12"/>
-        <path d="m7 10 5 5 5-5"/>
-        <path d="M5 21h14"/>
-      </svg>
+    <button class="secondary icon-button" id="csvBtn" type="button" title="Export CSV" aria-label="Export CSV">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
     </button>
 
-    <button class="secondary icon-button"
-      id="backupBtn" type="button"
-      title="Backup JSON" aria-label="Backup JSON">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 16V3"/>
-        <path d="m7 8 5-5 5 5"/>
-        <path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
-      </svg>
+    <button class="secondary icon-button" id="backupBtn" type="button" title="Backup JSON" aria-label="Backup JSON">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3"/><path d="m7 8 5-5 5 5"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
     </button>
 
-    <button class="secondary icon-button"
-      id="restoreBtn" type="button"
-      title="Restore" aria-label="Restore">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/>
-        <path d="M3 3v5h5"/>
-        <path d="M12 7v5l3 2"/>
-      </svg>
+    <button class="secondary icon-button" id="restoreBtn" type="button" title="Restore" aria-label="Restore">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
     </button>
 
-    <button class="danger icon-button"
-      id="clearBtn" type="button"
-      title="Clear All" aria-label="Clear All">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 6h18"/>
-        <path d="M8 6V4h8v2"/>
-        <path d="m19 6-1 14H6L5 6"/>
-        <path d="M10 11v5M14 11v5"/>
-      </svg>
+    <button class="danger icon-button" id="clearBtn" type="button" title="Clear All" aria-label="Clear All">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
     </button>
 
-    <input type="file" id="restoreFile"
-      accept=".json,application/json" class="hidden">
+    <button class="secondary" id="signOutBtn" type="button" title="Sign out">Sign out</button>
 
+    <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
   </div>
 </header>
 
-<div class="status" id="connectionStatus">
-  Connecting to Firebase…
-</div>
+<div class="status" id="connectionStatus">Connecting to Firebase…</div>
 
 <div class="card profile">
   <strong id="profileSummary">Profile loading…</strong>
@@ -556,7 +171,6 @@ footer {
 </div>
 
 <section class="metrics">
-
   <div class="card metric">
     <label>Current Weight</label>
     <div class="value" id="currentWeight">—</div>
@@ -574,7 +188,6 @@ footer {
     <div class="value" id="bmiValue">—</div>
     <div class="muted" id="bmiStatus">Based on current weight</div>
   </div>
-
 </section>
 
 <div class="lowkey">
@@ -591,7 +204,6 @@ footer {
     </div>
     <div class="muted" id="chartCount"></div>
   </div>
-
   <div class="chart-wrap">
     <canvas id="weightChart"></canvas>
   </div>
@@ -608,20 +220,38 @@ footer {
   <form id="addForm" class="add-grid">
     <div class="field">
       <label for="weightInput">WEIGHT (KG)</label>
-      <input type="number" id="weightInput"
-        placeholder="e.g. 84.50" min="0.01"
-        max="1000" step="0.01" required>
+      <input type="number" id="weightInput" placeholder="e.g. 84.50" min="0.01" max="1000" step="0.01" required>
     </div>
     <button type="submit" id="addBtn">＋ Add Weight</button>
   </form>
 </section>
 
-<section class="panel"><div class="panel-head"><div><h2>Weight History</h2><div class="muted">All entries, newest first</div></div></div><div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Weight</th><th>BMI</th><th>Actions</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Loading records…</td></tr></tbody></table></div></section>
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Weight History</h2>
+      <div class="muted">All entries, newest first</div>
+    </div>
+  </div>
 
-<footer>
-  Firebase Cloud Firestore · Anonymous Authentication
-</footer>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Date & Time</th>
+          <th>Weight</th>
+          <th>BMI</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody">
+        <tr><td colspan="4" class="empty">Loading records…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
+<footer>Firebase Cloud Firestore · Google Authentication</footer>
 </div>
 
 <!-- PROFILE MODAL -->
@@ -632,7 +262,6 @@ footer {
 
     <form id="profileForm">
       <div class="modal-fields">
-
         <div class="field">
           <label for="birthdate">BIRTHDATE</label>
           <input type="date" id="birthdate" required>
@@ -640,21 +269,17 @@ footer {
 
         <div class="field">
           <label for="height">HEIGHT (CM)</label>
-          <input type="number" id="height"
-            min="50" max="250" step="0.01" required>
+          <input type="number" id="height" min="50" max="250" step="0.01" required>
         </div>
 
         <div class="field">
           <label for="target">TARGET WEIGHT (KG)</label>
-          <input type="number" id="target"
-            min="0.01" max="1000" step="0.01" required>
+          <input type="number" id="target" min="0.01" max="1000" step="0.01" required>
         </div>
-
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="secondary"
-          id="cancelProfile">Cancel</button>
+        <button type="button" class="secondary" id="cancelProfile">Cancel</button>
         <button type="submit">Save Profile</button>
       </div>
     </form>
@@ -669,23 +294,19 @@ footer {
 
     <form id="editForm">
       <div class="modal-fields">
-
         <div class="field">
           <label for="editWeight">WEIGHT (KG)</label>
-          <input type="number" id="editWeight"
-            min="0.01" max="1000" step="0.01" required>
+          <input type="number" id="editWeight" min="0.01" max="1000" step="0.01" required>
         </div>
 
         <div class="field">
           <label for="editDate">DATE & TIME</label>
           <input type="datetime-local" id="editDate" required>
         </div>
-
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="secondary"
-          id="cancelEdit">Cancel</button>
+        <button type="button" class="secondary" id="cancelEdit">Cancel</button>
         <button type="submit">Save Changes</button>
       </div>
     </form>
@@ -693,22 +314,18 @@ footer {
 </div>
 
 <script type="module">
-
-// ============================================
-// 1. FIREBASE IMPORTS
-// ============================================
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
   getAuth,
-  signInAnonymously,
+  GoogleAuthProvider,
+  signInWithRedirect,
+  getRedirectResult,
+  signOut,
   setPersistence,
   browserLocalPersistence,
   onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
   initializeFirestore,
@@ -725,14 +342,9 @@ import {
   getDocs,
   writeBatch,
   serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-
-// ============================================
-// 2. FIREBASE CONFIGURATION
-// ============================================
-
+// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyBAvepT8b3FTMreXY-3uu0SN57Na0n1ifM",
   authDomain: "versapad-e498a.firebaseapp.com",
@@ -745,7 +357,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// Persistent IndexedDB cache
+// Persistent IndexedDB cache enables Firestore reads and queued writes offline.
 const db = initializeFirestore(app, {
   localCache: persistentLocalCache({
     tabManager: persistentSingleTabManager()
@@ -758,30 +370,18 @@ let user = null;
 let profile = null;
 let entries = [];
 let editingId = null;
-
 let stopProfile = null;
 let stopEntries = null;
 
-const profileRef = () =>
-  doc(db, "users", user.uid, "data", "profile");
-
-const entriesRef = () =>
-  collection(db, "users", user.uid, "entries");
-
-const entryRef = id =>
-  doc(db, "users", user.uid, "entries", id);
+const profileRef = () => doc(db, "users", user.uid, "data", "profile");
+const entriesRef = () => collection(db, "users", user.uid, "entries");
+const entryRef = id => doc(db, "users", user.uid, "entries", id);
 
 const fmt = n => Number(n).toFixed(2);
 
-
-// ============================================
-// 3. STATUS AND ERROR HANDLING
-// ============================================
-
 function status(message, error=false) {
   $("connectionStatus").textContent = message;
-  $("connectionStatus").style.color =
-    error ? "#b4232e" : "#16865b";
+  $("connectionStatus").style.color = error ? "#b4232e" : "#16865b";
 }
 
 function friendlyError(error) {
@@ -789,30 +389,29 @@ function friendlyError(error) {
 
   const messages = {
     "auth/operation-not-allowed":
-      "Enable Anonymous sign-in in Firebase Authentication → Sign-in method.",
+      "Enable Google sign-in in Firebase Authentication → Sign-in method.",
 
     "auth/unauthorized-domain":
       "Add this website's domain under Firebase Authentication → Settings → Authorized domains.",
 
+    "auth/popup-blocked":
+      "Google sign-in was blocked. Please try again.",
+
+    "auth/network-request-failed":
+      "A network error interrupted Google sign-in. Check your connection and try again.",
+
     "permission-denied":
-      "Firestore rejected the request. Check your Firestore security rules.",
+      "Firestore rejected the request. Check that your Firestore security rules allow signed-in users to access their own UID folder.",
 
     "unavailable":
-      "Firebase is temporarily unavailable. Check your internet connection.",
+      "Firebase is temporarily unavailable. Check your internet connection and try again.",
 
     "failed-precondition":
-      "Firestore may not be initialized or setup is incomplete."
+      "Firestore may not be initialized or the required database setup is incomplete."
   };
 
-  return messages[code] ||
-    error?.message ||
-    "Unknown Firebase error";
+  return messages[code] || error?.message || "Unknown Firebase error";
 }
-
-
-// ============================================
-// 4. CALCULATIONS
-// ============================================
 
 function ageFrom(date) {
   if (!date) return null;
@@ -826,9 +425,10 @@ function ageFrom(date) {
 
   if (
     n.getMonth() < b.getMonth() ||
-    (n.getMonth() === b.getMonth() &&
-     n.getDate() < b.getDate())
-  ) a--;
+    (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())
+  ) {
+    a--;
+  }
 
   return a;
 }
@@ -851,9 +451,7 @@ function signed(n) {
 }
 
 function current() {
-  return entries.length
-    ? entries[entries.length - 1]
-    : null;
+  return entries.length ? entries[entries.length - 1] : null;
 }
 
 function dateFormat(value) {
@@ -880,161 +478,154 @@ function hideModal(id) {
   $(id).classList.remove("show");
 }
 
-
-// ============================================
-// 5. PROFILE
-// ============================================
-
 function openProfile(firstSetup=false) {
-  $("profileTitle").textContent =
-    profile ? "Edit Profile" : "Set Up Profile";
-
+  $("profileTitle").textContent = profile ? "Edit Profile" : "Set Up Profile";
   $("birthdate").value = profile?.birthdate || "";
   $("height").value = profile ? fmt(profile.height) : "";
-  $("target").value =
-    profile ? fmt(profile.targetWeight) : "";
+  $("target").value = profile ? fmt(profile.targetWeight) : "";
 
-  $("cancelProfile").classList.toggle(
-    "hidden",
-    firstSetup
-  );
-
+  $("cancelProfile").classList.toggle("hidden", firstSetup);
   showModal("profileModal");
 }
 
-
-// ============================================
-// 6. FIREBASE INITIALIZATION
-// ============================================
+/* GOOGLE AUTHENTICATION */
 
 async function start() {
   try {
-    status("Connecting to Firebase…");
+    status("Checking your Google sign-in…");
 
-    await setPersistence(
-      auth,
-      browserLocalPersistence
-    );
+    await setPersistence(auth, browserLocalPersistence);
 
-    const existingUser = await new Promise(
-      (resolve,reject) => {
-        const unsubscribe = onAuthStateChanged(
-          auth,
-          currentUser => {
-            unsubscribe();
-            resolve(currentUser);
-          },
-          error => {
-            unsubscribe();
-            reject(error);
-          }
-        );
-      }
-    );
-
-    if (existingUser) {
-      user = existingUser;
-    } else {
-      const credential = await signInAnonymously(auth);
-      user = credential.user;
+    // Complete a Google redirect sign-in if the user has just returned.
+    try {
+      await getRedirectResult(auth);
+    } catch (redirectError) {
+      console.error("Google sign-in redirect error:", redirectError);
+      $("authMessage").textContent = friendlyError(redirectError);
     }
 
-    status(
-      navigator.onLine
-        ? "Connected · Firebase account ready"
-        : "Offline · Opening saved data from this device"
-    );
+    onAuthStateChanged(auth, async currentUser => {
+      if (!currentUser) {
+        user = null;
 
-    await loadCloudData();
+        if (stopProfile) stopProfile();
+        if (stopEntries) stopEntries();
+
+        $("appShell").classList.add("hidden");
+        $("authScreen").classList.remove("hidden");
+
+        status("Sign in required");
+        return;
+      }
+
+      user = currentUser;
+
+      $("authScreen").classList.add("hidden");
+      $("appShell").classList.remove("hidden");
+
+      status(
+        navigator.onLine
+          ? "Signed in · Connecting to Firebase…"
+          : "Offline · Checking saved data"
+      );
+
+      try {
+        await loadCloudData();
+      } catch (error) {
+        console.error("Unable to load account data:", error);
+        status("Unable to load data: " + friendlyError(error), true);
+
+        alert(
+          "Unable to load your tracker data.\n\n" +
+          friendlyError(error)
+        );
+      }
+    }, error => {
+      console.error("Authentication state error:", error);
+      $("authMessage").textContent = friendlyError(error);
+      status("Authentication error: " + friendlyError(error), true);
+    });
 
   } catch (error) {
-    console.error(
-      "Firebase initialization/authentication error:",
-      error
-    );
-
-    status(
-      "Firebase error: " + friendlyError(error),
-      true
-    );
-
-    alert(
-      "Firebase connection failed.\n\n" +
-      friendlyError(error) +
-      "\n\nCheck Anonymous Authentication, Authorized domains, and Firestore rules."
-    );
+    console.error("Firebase initialization error:", error);
+    $("authMessage").textContent = friendlyError(error);
+    status("Firebase error: " + friendlyError(error), true);
   }
 }
 
+$("googleSignInBtn").onclick = async () => {
+  const button = $("googleSignInBtn");
 
-// ============================================
-// 7. LOAD FIRESTORE DATA
-// ============================================
+  button.disabled = true;
+  $("authMessage").textContent = "Redirecting to Google…";
+
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+
+    await signInWithRedirect(auth, provider);
+
+  } catch (error) {
+    console.error("Google sign-in failed:", error);
+    $("authMessage").textContent = friendlyError(error);
+    button.disabled = false;
+  }
+};
+
+$("signOutBtn").onclick = async () => {
+  if (!confirm("Sign out of BMI Tracker?")) return;
+
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error(error);
+    alert("Unable to sign out:\n" + friendlyError(error));
+  }
+};
+
+/* FIRESTORE DATA */
 
 async function loadCloudData() {
-
   const snap = await getDoc(profileRef());
 
-  profile = snap.exists()
-    ? snap.data()
-    : null;
+  profile = snap.exists() ? snap.data() : null;
 
   if (!profile) openProfile(true);
 
   if (stopProfile) stopProfile();
   if (stopEntries) stopEntries();
 
-  stopProfile = onSnapshot(
-    profileRef(),
-    s => {
-      profile = s.exists() ? s.data() : null;
-      render();
-    },
-    e => {
-      console.error(e);
-      status(
-        "Profile read error: " + friendlyError(e),
-        true
-      );
-    }
-  );
+  stopProfile = onSnapshot(profileRef(), s => {
+    profile = s.exists() ? s.data() : null;
+    render();
+  }, e => {
+    console.error(e);
+    status("Profile read error: " + friendlyError(e), true);
+  });
 
-  stopEntries = onSnapshot(
-    entriesRef(),
-    s => {
-      entries = s.docs.map(d => ({
-        id:d.id,
-        ...d.data()
-      }));
+  stopEntries = onSnapshot(entriesRef(), s => {
+    entries = s.docs.map(d => ({
+      id:d.id,
+      ...d.data()
+    }));
 
-      entries.sort((a,b) =>
-        new Date(a.timestamp) -
-        new Date(b.timestamp)
-      );
+    entries.sort((a,b) =>
+      new Date(a.timestamp) - new Date(b.timestamp)
+    );
 
-      render();
-      status("Connected · Cloud data synchronized");
-    },
-    e => {
-      console.error(e);
-      status(
-        "Records read error: " + friendlyError(e),
-        true
-      );
-    }
-  );
+    render();
+    status("Connected · Cloud data synchronized");
+
+  }, e => {
+    console.error(e);
+    status("Records read error: " + friendlyError(e), true);
+  });
 }
 
+/* PROFILE */
 
-// ============================================
-// 8. PROFILE EVENTS
-// ============================================
-
-$("profileBtn").onclick = () =>
-  openProfile();
-
-$("cancelProfile").onclick = () =>
-  hideModal("profileModal");
+$("profileBtn").onclick = () => openProfile();
+$("cancelProfile").onclick = () => hideModal("profileModal");
 
 $("profileForm").onsubmit = async e => {
   e.preventDefault();
@@ -1050,9 +641,7 @@ $("profileForm").onsubmit = async e => {
     height > 250 ||
     targetWeight <= 0
   ) {
-    alert(
-      "Enter a valid birthdate, height, and target weight."
-    );
+    alert("Enter a valid birthdate, height, and target weight.");
     return;
   }
 
@@ -1078,25 +667,16 @@ $("profileForm").onsubmit = async e => {
 
     savePromise.catch(error => {
       console.error(error);
-      status(
-        "Profile sync error: " + friendlyError(error),
-        true
-      );
+      status("Profile sync error: " + friendlyError(error), true);
     });
 
   } catch (error) {
     console.error(error);
-    alert(
-      "Unable to save profile:\n" +
-      friendlyError(error)
-    );
+    alert("Unable to save profile:\n" + friendlyError(error));
   }
 };
 
-
-// ============================================
-// 9. ADD WEIGHT
-// ============================================
+/* ADD WEIGHT */
 
 $("addForm").onsubmit = async e => {
   e.preventDefault();
@@ -1108,11 +688,7 @@ $("addForm").onsubmit = async e => {
 
   const weight = Number($("weightInput").value);
 
-  if (
-    !Number.isFinite(weight) ||
-    weight <= 0 ||
-    weight > 1000
-  ) {
+  if (!Number.isFinite(weight) || weight <= 0 || weight > 1000) {
     alert("Enter a valid weight.");
     return;
   }
@@ -1120,15 +696,12 @@ $("addForm").onsubmit = async e => {
   $("addBtn").disabled = true;
 
   try {
-    const savePromise = addDoc(
-      entriesRef(),
-      {
-        weight:Number(fmt(weight)),
-        timestamp:new Date().toISOString(),
-        createdAt:serverTimestamp(),
-        updatedAt:serverTimestamp()
-      }
-    );
+    const savePromise = addDoc(entriesRef(), {
+      weight:Number(fmt(weight)),
+      timestamp:new Date().toISOString(),
+      createdAt:serverTimestamp(),
+      updatedAt:serverTimestamp()
+    });
 
     $("weightInput").value = "";
 
@@ -1140,65 +713,46 @@ $("addForm").onsubmit = async e => {
 
     savePromise.catch(error => {
       console.error(error);
-      status(
-        "Entry sync error: " + friendlyError(error),
-        true
-      );
+      status("Entry sync error: " + friendlyError(error), true);
     });
 
   } catch (error) {
     console.error(error);
-    alert(
-      "Unable to add entry:\n" +
-      friendlyError(error)
-    );
+    alert("Unable to add entry:\n" + friendlyError(error));
 
   } finally {
     $("addBtn").disabled = false;
   }
 };
 
-
-// ============================================
-// 10. EDIT AND DELETE ENTRIES
-// ============================================
+/* EDIT AND DELETE WEIGHT */
 
 $("historyBody").onclick = async e => {
-
   const edit = e.target.closest("[data-edit]");
   const remove = e.target.closest("[data-delete]");
 
   if (edit) {
-    const item = entries.find(
-      x => x.id === edit.dataset.edit
-    );
-
+    const item = entries.find(x => x.id === edit.dataset.edit);
     if (!item) return;
 
     editingId = item.id;
 
     $("editWeight").value = fmt(item.weight);
-    $("editDate").value =
-      localDateTime(item.timestamp);
+    $("editDate").value = localDateTime(item.timestamp);
 
     showModal("editModal");
   }
 
   if (remove) {
-    const item = entries.find(
-      x => x.id === remove.dataset.delete
-    );
+    const item = entries.find(x => x.id === remove.dataset.delete);
 
     if (
       !item ||
-      !confirm(
-        `Delete ${fmt(item.weight)} kg recorded on ${dateFormat(item.timestamp)}?`
-      )
+      !confirm(`Delete ${fmt(item.weight)} kg recorded on ${dateFormat(item.timestamp)}?`)
     ) return;
 
     try {
-      const removePromise =
-        deleteDoc(entryRef(item.id));
+      const removePromise = deleteDoc(entryRef(item.id));
 
       status(
         navigator.onLine
@@ -1208,24 +762,17 @@ $("historyBody").onclick = async e => {
 
       removePromise.catch(error => {
         console.error(error);
-        status(
-          "Delete sync error: " + friendlyError(error),
-          true
-        );
+        status("Delete sync error: " + friendlyError(error), true);
       });
 
     } catch (error) {
       console.error(error);
-      alert(
-        "Unable to delete:\n" +
-        friendlyError(error)
-      );
+      alert("Unable to delete:\n" + friendlyError(error));
     }
   }
 };
 
-$("cancelEdit").onclick = () =>
-  hideModal("editModal");
+$("cancelEdit").onclick = () => hideModal("editModal");
 
 $("editForm").onsubmit = async e => {
   e.preventDefault();
@@ -1243,14 +790,11 @@ $("editForm").onsubmit = async e => {
   }
 
   try {
-    const updatePromise = updateDoc(
-      entryRef(editingId),
-      {
-        weight:Number(fmt(weight)),
-        timestamp:date.toISOString(),
-        updatedAt:serverTimestamp()
-      }
-    );
+    const updatePromise = updateDoc(entryRef(editingId), {
+      weight:Number(fmt(weight)),
+      timestamp:date.toISOString(),
+      updatedAt:serverTimestamp()
+    });
 
     hideModal("editModal");
 
@@ -1262,46 +806,30 @@ $("editForm").onsubmit = async e => {
 
     updatePromise.catch(error => {
       console.error(error);
-      status(
-        "Update sync error: " + friendlyError(error),
-        true
-      );
+      status("Update sync error: " + friendlyError(error), true);
     });
 
   } catch (error) {
     console.error(error);
-    alert(
-      "Unable to update:\n" +
-      friendlyError(error)
-    );
+    alert("Unable to update:\n" + friendlyError(error));
   }
 };
 
-
-// ============================================
-// 11. DASHBOARD
-// ============================================
+/* DASHBOARD */
 
 function render() {
-
   const latest = current();
 
   if (profile) {
-
-    $("profileSummary").textContent =
-      "Profile saved";
+    $("profileSummary").textContent = "Profile saved";
 
     $("profileDetails").textContent =
       `Birthdate: ${profile.birthdate} · Height: ${fmt(profile.height)} cm · Target: ${fmt(profile.targetWeight)} kg`;
 
-    $("ageValue").textContent =
-      ageFrom(profile.birthdate) ?? "—";
+    $("ageValue").textContent = ageFrom(profile.birthdate) ?? "—";
 
   } else {
-
-    $("profileSummary").textContent =
-      "Profile not set up";
-
+    $("profileSummary").textContent = "Profile not set up";
     $("profileDetails").textContent =
       "Enter your birthdate, height, and target weight.";
 
@@ -1315,27 +843,21 @@ function render() {
     latest ? dateFormat(latest.timestamp) : "No entries yet";
 
   if (latest && profile) {
-
-    $("bmiValue").textContent =
-      fmt(bmi(latest.weight));
-
-    $("bmiStatus").textContent =
-      classification(bmi(latest.weight));
+    $("bmiValue").textContent = fmt(bmi(latest.weight));
+    $("bmiStatus").textContent = classification(bmi(latest.weight));
 
   } else {
-
     $("bmiValue").textContent = "—";
-    $("bmiStatus").textContent =
-      "Based on current weight";
+    $("bmiStatus").textContent = "Based on current weight";
   }
 
   if (entries.length) {
-
     const first = entries[0];
 
-    const previous = entries.length > 1
-      ? entries[entries.length-2]
-      : null;
+    const previous =
+      entries.length > 1
+        ? entries[entries.length-2]
+        : null;
 
     $("changeFirst").innerHTML =
       `Since first record: <strong>${signed(latest.weight-first.weight)} kg</strong>`;
@@ -1344,74 +866,64 @@ function render() {
       `Since previous record: <strong>${previous ? signed(latest.weight-previous.weight)+" kg" : "—"}</strong>`;
 
     if (profile) {
+      const distance = Math.abs(first.weight-profile.targetWeight);
+      const moved = Math.abs(first.weight-latest.weight);
 
-      const distance =
-        Math.abs(first.weight-profile.targetWeight);
-
-      const moved =
-        Math.abs(first.weight-latest.weight);
-
-      const progress = distance === 0
-        ? 100
-        : Math.max(
-            0,
-            Math.min(100,moved/distance*100)
-          );
+      const progress =
+        distance === 0
+          ? 100
+          : Math.max(0,Math.min(100,moved/distance*100));
 
       $("targetProgress").innerHTML =
         `Target progress: <strong>${fmt(progress)}%</strong> (${fmt(Math.abs(latest.weight-profile.targetWeight))} kg to target)`;
 
     } else {
-
-      $("targetProgress").textContent =
-        "Target progress: —";
+      $("targetProgress").textContent = "Target progress: —";
     }
 
   } else {
-
-    $("changeFirst").textContent =
-      "Since first record: —";
-
-    $("changePrevious").textContent =
-      "Since previous record: —";
-
-    $("targetProgress").textContent =
-      "Target progress: —";
+    $("changeFirst").textContent = "Since first record: —";
+    $("changePrevious").textContent = "Since previous record: —";
+    $("targetProgress").textContent = "Target progress: —";
   }
 
   renderTable();
   drawChart();
 }
 
-
-// ============================================
-// 12. HISTORY TABLE
-// ============================================
+/* WEIGHT HISTORY */
 
 function renderTable() {
-  const rows = [...entries].sort((a,b) => new Date(b.timestamp)-new Date(a.timestamp));
+  const rows = [...entries].sort(
+    (a,b) => new Date(b.timestamp)-new Date(a.timestamp)
+  );
 
-  $("historyBody").innerHTML = rows.length ? rows.map(e => `
-    <tr><td>${dateFormat(e.timestamp)}</td><td><strong>${fmt(e.weight)} kg</strong></td><td>${profile ? fmt(bmi(e.weight)) : "—"}</td>
-    <td><div class="row-actions"><button class="secondary" data-edit="${e.id}">Edit</button><button class="danger" data-delete="${e.id}">Delete</button></div></td></tr>
-  `).join("") : `<tr><td colspan="4" class="empty">No weight entries yet.</td></tr>`;
+  $("historyBody").innerHTML = rows.length
+    ? rows.map(e => `
+      <tr>
+        <td>${dateFormat(e.timestamp)}</td>
+        <td><strong>${fmt(e.weight)} kg</strong></td>
+        <td>${profile ? fmt(bmi(e.weight)) : "—"}</td>
+        <td>
+          <div class="row-actions">
+            <button class="secondary" data-edit="${e.id}">Edit</button>
+            <button class="danger" data-delete="${e.id}">Delete</button>
+          </div>
+        </td>
+      </tr>
+    `).join("")
+    : `<tr><td colspan="4" class="empty">No weight entries yet.</td></tr>`;
 }
 
-// ============================================
-// 13. WEIGHT TREND GRAPH
-// ============================================
+/* WEIGHT TREND CHART */
 
 function drawChart() {
-
   const canvas = $("weightChart");
   const rect = canvas.getBoundingClientRect();
   const dpr = window.devicePixelRatio || 1;
 
-  canvas.width =
-    Math.max(1,Math.round(rect.width*dpr));
-
-  canvas.height =
-    Math.max(1,Math.round(rect.height*dpr));
+  canvas.width = Math.max(1,Math.round(rect.width*dpr));
+  canvas.height = Math.max(1,Math.round(rect.height*dpr));
 
   const ctx = canvas.getContext("2d");
 
@@ -1422,19 +934,12 @@ function drawChart() {
 
   ctx.clearRect(0,0,w,h);
 
-  const pad = {
-    l:49,
-    r:14,
-    t:16,
-    b:36
-  };
-
+  const pad = {l:49,r:14,t:16,b:36};
   const cw = w-pad.l-pad.r;
   const ch = h-pad.t-pad.b;
 
   const data = [...entries].sort(
-    (a,b) =>
-      new Date(a.timestamp)-new Date(b.timestamp)
+    (a,b) => new Date(a.timestamp)-new Date(b.timestamp)
   );
 
   $("chartCount").textContent =
@@ -1445,15 +950,8 @@ function drawChart() {
   ctx.strokeStyle = "#edf0f5";
 
   if (!data.length) {
-
     ctx.textAlign = "center";
-
-    ctx.fillText(
-      "Your weight trend will appear here",
-      w/2,
-      h/2
-    );
-
+    ctx.fillText("Your weight trend will appear here",w/2,h/2);
     return;
   }
 
@@ -1461,7 +959,6 @@ function drawChart() {
 
   const min = Math.min(...vals);
   const max = Math.max(...vals);
-
   const spread = max-min || 1;
 
   const low = Math.max(0,min-spread*.2);
@@ -1476,27 +973,23 @@ function drawChart() {
     pad.t+(high-v)/(high-low)*ch;
 
   for(let i=0;i<=4;i++) {
-
-    const v = low+(high-low)*i/4;
-    const yy = y(v);
+    const v=low+(high-low)*i/4;
+    const yy=y(v);
 
     ctx.beginPath();
     ctx.moveTo(pad.l,yy);
     ctx.lineTo(w-pad.r,yy);
     ctx.stroke();
 
-    ctx.textAlign = "right";
+    ctx.textAlign="right";
     ctx.fillText(fmt(v),pad.l-8,yy+4);
   }
 
-  [
-    ...new Set([
-      0,
-      Math.floor((data.length-1)/2),
-      data.length-1
-    ])
-  ].forEach(i => {
-
+  [...new Set([
+    0,
+    Math.floor((data.length-1)/2),
+    data.length-1
+  ])].forEach(i=>{
     ctx.textAlign =
       i===0
         ? "left"
@@ -1505,122 +998,78 @@ function drawChart() {
           : "center";
 
     ctx.fillText(
-      new Date(data[i].timestamp)
-        .toLocaleDateString(
-          [],
-          {month:"short",day:"numeric"}
-        ),
+      new Date(data[i].timestamp).toLocaleDateString(
+        [],
+        {month:"short",day:"numeric"}
+      ),
       x(i),
       h-10
     );
   });
 
   if(data.length>1) {
-
     ctx.beginPath();
 
-    data.forEach((e,i) =>
+    data.forEach((e,i)=>
       i===0
         ? ctx.moveTo(x(i),y(e.weight))
         : ctx.lineTo(x(i),y(e.weight))
     );
 
-    ctx.strokeStyle = "#4263eb";
-    ctx.lineWidth = 2.5;
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
+    ctx.strokeStyle="#4263eb";
+    ctx.lineWidth=2.5;
+    ctx.lineJoin="round";
+    ctx.lineCap="round";
     ctx.stroke();
   }
 
-  data.forEach((e,i) => {
-
+  data.forEach((e,i)=>{
     ctx.beginPath();
-
-    ctx.arc(
-      x(i),
-      y(e.weight),
-      3.5,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fillStyle = "#4263eb";
+    ctx.arc(x(i),y(e.weight),3.5,0,Math.PI*2);
+    ctx.fillStyle="#4263eb";
     ctx.fill();
-
-    ctx.strokeStyle = "#fff";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle="#fff";
+    ctx.lineWidth=1.5;
     ctx.stroke();
   });
 }
 
-
-// ============================================
-// 14. DOWNLOAD HELPER
-// ============================================
+/* CSV EXPORT AND JSON BACKUP */
 
 function download(content,name,type) {
-
-  const blob = new Blob(
-    [content],
-    {type}
-  );
-
+  const blob = new Blob([content],{type});
   const url = URL.createObjectURL(blob);
 
   const a = document.createElement("a");
-
-  a.href = url;
-  a.download = name;
+  a.href=url;
+  a.download=name;
 
   document.body.appendChild(a);
   a.click();
   a.remove();
 
-  setTimeout(
-    () => URL.revokeObjectURL(url),
-    1000
-  );
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-
-// ============================================
-// 15. CSV EXPORT
-// ============================================
-
 $("csvBtn").onclick = () => {
-
   const rows = [
     ["Date and Time","Weight (kg)","BMI"],
-
-    ...entries.map(e => [
+    ...entries.map(e=>[
       dateFormat(e.timestamp),
       fmt(e.weight),
       profile ? fmt(bmi(e.weight)) : ""
     ])
   ];
 
-  const csv =
-    "\uFEFF" +
-    rows.map(r =>
-      r.map(v =>
-        `"${String(v).replaceAll('"','""')}"`
-      ).join(",")
+  const csv = "\uFEFF" +
+    rows.map(r=>
+      r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")
     ).join("\r\n");
 
-  download(
-    csv,
-    "weight-history.csv",
-    "text/csv;charset=utf-8"
-  );
+  download(csv,"weight-history.csv","text/csv;charset=utf-8");
 };
 
-
-// ============================================
-// 16. JSON BACKUP
-// ============================================
-
 $("backupBtn").onclick = () => {
-
   download(
     JSON.stringify({
       app:"Weight & BMI Tracker",
@@ -1629,58 +1078,43 @@ $("backupBtn").onclick = () => {
       profile,
       entries
     },null,2),
-
     "weight-bmi-backup.json",
-
     "application/json"
   );
 };
 
+/* JSON RESTORE */
 
-// ============================================
-// 17. JSON RESTORE
-// ============================================
-
-$("restoreBtn").onclick = () =>
-  $("restoreFile").click();
+$("restoreBtn").onclick = () => $("restoreFile").click();
 
 $("restoreFile").onchange = async e => {
+  const file=e.target.files[0];
 
-  const file = e.target.files[0];
-
-  if (!file) return;
+  if(!file) return;
 
   try {
+    const backup=JSON.parse(await file.text());
 
-    const backup = JSON.parse(
-      await file.text()
-    );
-
-    if (
+    if(
       !backup.profile ||
       !Array.isArray(backup.entries) ||
       !backup.profile.birthdate ||
       !(Number(backup.profile.height)>0) ||
       !(Number(backup.profile.targetWeight)>0)
     ) {
-      throw new Error(
-        "The selected file is not a valid tracker backup."
-      );
+      throw new Error("The selected file is not a valid tracker backup.");
     }
 
-    const normalized = backup.entries.map(x => {
+    const normalized=backup.entries.map(x=>{
+      const weight=Number(x.weight);
+      const date=new Date(x.timestamp);
 
-      const weight = Number(x.weight);
-      const date = new Date(x.timestamp);
-
-      if (
+      if(
         !(weight>0) ||
         weight>1000 ||
         Number.isNaN(date.getTime())
       ) {
-        throw new Error(
-          "Backup contains an invalid weight entry."
-        );
+        throw new Error("Backup contains an invalid weight entry.");
       }
 
       return {
@@ -1690,68 +1124,53 @@ $("restoreFile").onchange = async e => {
           !x.id.includes("/")
             ? x.id
             : null,
-
         weight:Number(fmt(weight)),
         timestamp:date.toISOString()
       };
     });
 
-    if (!confirm(
-      "Restore this backup? Your current profile and entries will be replaced."
-    )) return;
+    if(
+      !confirm(
+        "Restore this backup? Your current profile and entries will be replaced."
+      )
+    ) return;
 
-    const existing = await getDocs(entriesRef());
+    const existing=await getDocs(entriesRef());
 
-    for (
-      let i=0;
-      i<existing.docs.length;
-      i+=450
-    ) {
-
-      const batch = writeBatch(db);
+    for(let i=0;i<existing.docs.length;i+=450) {
+      const batch=writeBatch(db);
 
       existing.docs
         .slice(i,i+450)
-        .forEach(d => batch.delete(d.ref));
+        .forEach(d=>batch.delete(d.ref));
 
       await batch.commit();
     }
 
-    await setDoc(
-      profileRef(),
-      {
-        birthdate:backup.profile.birthdate,
-        height:Number(backup.profile.height),
-        targetWeight:Number(backup.profile.targetWeight),
-        updatedAt:serverTimestamp()
-      }
-    );
+    await setDoc(profileRef(),{
+      birthdate:backup.profile.birthdate,
+      height:Number(backup.profile.height),
+      targetWeight:Number(backup.profile.targetWeight),
+      updatedAt:serverTimestamp()
+    });
 
-    for (
-      let i=0;
-      i<normalized.length;
-      i+=450
-    ) {
-
-      const batch = writeBatch(db);
+    for(let i=0;i<normalized.length;i+=450) {
+      const batch=writeBatch(db);
 
       normalized
         .slice(i,i+450)
-        .forEach(item => {
+        .forEach(item=>{
+          const ref =
+            item.id
+              ? entryRef(item.id)
+              : doc(entriesRef());
 
-          const ref = item.id
-            ? entryRef(item.id)
-            : doc(entriesRef());
-
-          batch.set(
-            ref,
-            {
-              weight:item.weight,
-              timestamp:item.timestamp,
-              createdAt:serverTimestamp(),
-              updatedAt:serverTimestamp()
-            }
-          );
+          batch.set(ref,{
+            weight:item.weight,
+            timestamp:item.timestamp,
+            createdAt:serverTimestamp(),
+            updatedAt:serverTimestamp()
+          });
         });
 
       await batch.commit();
@@ -1760,120 +1179,69 @@ $("restoreFile").onchange = async e => {
     alert("Backup restored successfully.");
 
   } catch(error) {
-
     console.error(error);
-
-    alert(
-      "Restore failed:\n" +
-      friendlyError(error)
-    );
+    alert("Restore failed:\n"+friendlyError(error));
 
   } finally {
-
-    e.target.value = "";
+    e.target.value="";
   }
 };
 
-
-// ============================================
-// 18. CLEAR ALL DATA
-// ============================================
+/* CLEAR ALL DATA */
 
 $("clearBtn").onclick = async () => {
-
-  if (!confirm(
-    "Clear ALL profile information and weight entries? This cannot be undone. Export a backup first if needed."
-  )) return;
+  if(
+    !confirm(
+      "Clear ALL profile information and weight entries? This cannot be undone. Export a backup first if needed."
+    )
+  ) return;
 
   try {
+    const snap=await getDocs(entriesRef());
 
-    const snap = await getDocs(entriesRef());
-
-    for (
-      let i=0;
-      i<snap.docs.length;
-      i+=450
-    ) {
-
-      const batch = writeBatch(db);
+    for(let i=0;i<snap.docs.length;i+=450) {
+      const batch=writeBatch(db);
 
       snap.docs
         .slice(i,i+450)
-        .forEach(d => batch.delete(d.ref));
+        .forEach(d=>batch.delete(d.ref));
 
       await batch.commit();
     }
 
     await deleteDoc(profileRef());
-
     openProfile(true);
 
   } catch(error) {
-
     console.error(error);
-
-    alert(
-      "Unable to clear data:\n" +
-      friendlyError(error)
-    );
+    alert("Unable to clear data:\n"+friendlyError(error));
   }
 };
 
-
-// ============================================
-// 19. ONLINE/OFFLINE STATUS
-// ============================================
+/* CONNECTION AND PWA */
 
 window.addEventListener("resize",drawChart);
 
-window.addEventListener("online",() =>
+window.addEventListener("online", () =>
   status("Internet restored · Syncing with Firebase")
 );
 
-window.addEventListener("offline",() =>
+window.addEventListener("offline", () =>
   status("Offline · Cached data available; changes will sync when online")
 );
 
-
-// ============================================
-// 20. SERVICE WORKER REGISTRATION
-// ============================================
-
+// Register the PWA service worker.
 if ("serviceWorker" in navigator) {
-
-  window.addEventListener("load",async() => {
-
+  window.addEventListener("load", async () => {
     try {
-
-      const registration =
-        await navigator.serviceWorker.register(
-          "./service-worker.js"
-        );
-
-      if (!navigator.serviceWorker.controller) {
-        registration.addEventListener(
-          "updatefound",
-          () => {}
-        );
-      }
-
-    } catch(error) {
-
-      console.error(
-        "Service worker registration failed:",
-        error
-      );
+      await navigator.serviceWorker.register("./service-worker.js");
+    } catch (error) {
+      console.error("Service worker registration failed:", error);
     }
   });
 }
 
-
-// ============================================
-// 21. START APPLICATION
-// ============================================
-
 start();
-
 </script>
 </body>
 </html>
