@@ -8,14 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="BMI Tracker">
-
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
-
 <title>Weight & BMI Tracker</title>
-
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#718096;--line:#e6eaf1;--blue:#4263eb;--green:#16865b;--red:#b4232e;--shadow:0 8px 28px rgba(25,42,70,.06)}
 *{box-sizing:border-box}
@@ -79,248 +76,185 @@ th{font-size:11px;color:var(--muted)}
 .auth-card p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 22px}
 .google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#263248;border:1px solid #d5dbe5;padding:12px 16px}
 .google-btn svg{width:19px;height:19px}
+.auth-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:18px 0}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}
+.auth-fields{display:grid;gap:10px;text-align:left}
+.auth-fields label{font-size:11px;color:var(--muted);font-weight:700}
+.auth-fields .field{gap:5px}
+.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.auth-actions button{padding:11px 8px}
+.text-button{background:transparent;color:var(--blue);padding:8px;font-size:12px}
 .auth-note{font-size:11px!important;margin:16px 0 0!important}
 footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
-
 @media(min-width:700px){
-  .app{padding:25px 22px 45px}
-  .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-  .metric{padding:17px}
-  .value{font-size:28px}
-  .panel{padding:19px;margin-bottom:16px}
-  .chart-wrap{height:280px}
+.app{padding:25px 22px 45px}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.metric{padding:17px}
+.value{font-size:28px}
+.panel{padding:19px;margin-bottom:16px}
+.chart-wrap{height:280px}
 }
 @media(max-width:380px){
-  .app{padding-left:10px;padding-right:10px}
-  .actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:6px}
-  .icon-button{width:100%;min-width:0;height:40px;flex-basis:auto}
-  h1{font-size:19px}
-  .lowkey{gap:8px 14px}
+.app{padding-left:10px;padding-right:10px}
+.actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:6px}
+.icon-button{width:100%;min-width:0;height:40px;flex-basis:auto}
+h1{font-size:19px}
+.lowkey{gap:8px 14px}
 }
 @media(min-width:381px) and (max-width:699px){
-  .actions{display:flex;flex-wrap:wrap}
+.actions{display:flex;flex-wrap:wrap}
 }
 </style>
 </head>
-
 <body>
 
-<!-- GOOGLE SIGN-IN SCREEN -->
 <div class="auth-screen" id="authScreen">
-  <div class="auth-card">
-    <div style="font-size:38px;margin-bottom:12px">⚖️</div>
-    <h1>Weight &amp; BMI Tracker</h1>
-    <p>Sign in with your Google account to securely access your personal weight records across devices.</p>
+<div class="auth-card">
+<div style="font-size:38px;margin-bottom:12px">⚖️</div>
+<h1>Weight &amp; BMI Tracker</h1>
+<p>Sign in with Google or your email account to securely access your personal weight records across devices.</p>
 
-    <button class="google-btn" id="googleSignInBtn" type="button">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.92c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.95c4.47-4.13 7.13-10.21 7.13-17.6z"/>
-        <path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.98-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.85l-7.66-5.95c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-      </svg>
-      Continue with Google
-    </button>
+<button class="google-btn" id="googleSignInBtn" type="button">
+<svg viewBox="0 0 48 48" aria-hidden="true">
+<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.92c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.95c4.47-4.13 7.13-10.21 7.13-17.6z"/>
+<path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.98-6.19z"/>
+<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.85l-7.66-5.95c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+</svg>
+Continue with Google
+</button>
 
-    <p class="auth-note">Your records are private to your signed-in account.</p>
-    <div class="muted" id="authMessage" role="status" style="margin-top:12px"></div>
-  </div>
+<div class="auth-divider">or use email</div>
+
+<form id="emailAuthForm" class="auth-fields">
+<div class="field">
+<label for="authEmail">EMAIL ADDRESS</label>
+<input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com" required>
+</div>
+<div class="field">
+<label for="authPassword">PASSWORD</label>
+<input type="password" id="authPassword" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+</div>
+<div class="auth-actions">
+<button type="submit" id="emailSignInBtn">Sign in</button>
+<button type="button" class="secondary" id="emailSignUpBtn">Create account</button>
+</div>
+</form>
+
+<button type="button" class="text-button" id="forgotPasswordBtn">Forgot password?</button>
+<p class="auth-note">Your records are private to your signed-in account.</p>
+<div class="muted" id="authMessage" role="status" style="margin-top:12px"></div>
+</div>
 </div>
 
-<!-- MAIN APP -->
 <div class="app hidden" id="appShell">
-
 <header>
-  <div>
-    <h1>↗ Weight & BMI Tracker</h1>
-    <div class="subtitle">Your personal progress, at a glance</div>
-  </div>
-
-  <div class="actions">
-    <button class="secondary icon-button" id="profileBtn" type="button" title="Edit Profile" aria-label="Edit Profile">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
-    </button>
-
-    <button class="secondary icon-button" id="csvBtn" type="button" title="Export CSV" aria-label="Export CSV">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-    </button>
-
-    <button class="secondary icon-button" id="backupBtn" type="button" title="Backup JSON" aria-label="Backup JSON">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3"/><path d="m7 8 5-5 5 5"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-    </button>
-
-    <button class="secondary icon-button" id="restoreBtn" type="button" title="Restore" aria-label="Restore">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
-    </button>
-
-    <button class="danger icon-button" id="clearBtn" type="button" title="Clear All" aria-label="Clear All">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
-    </button>
-
-    <button class="secondary" id="signOutBtn" type="button" title="Sign out">Sign out</button>
-
-    <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
-  </div>
+<div>
+<h1>↗ Weight &amp; BMI Tracker</h1>
+<div class="subtitle">Your personal progress, at a glance</div>
+</div>
+<div class="actions">
+<button class="secondary icon-button" id="profileBtn" type="button" title="Edit Profile" aria-label="Edit Profile">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+</button>
+<button class="secondary icon-button" id="csvBtn" type="button" title="Export CSV" aria-label="Export CSV">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+</button>
+<button class="secondary icon-button" id="backupBtn" type="button" title="Backup JSON" aria-label="Backup JSON">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3"/><path d="m7 8 5-5 5 5"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+</button>
+<button class="secondary icon-button" id="restoreBtn" type="button" title="Restore" aria-label="Restore">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+</button>
+<button class="danger icon-button" id="clearBtn" type="button" title="Clear All" aria-label="Clear All">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
+</button>
+<button class="secondary" id="signOutBtn" type="button" title="Sign out">Sign out</button>
+<input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+</div>
 </header>
 
 <div class="status" id="connectionStatus">Connecting to Firebase…</div>
-
 <div class="card profile">
-  <strong id="profileSummary">Profile loading…</strong>
-  <div class="muted" id="profileDetails"></div>
+<strong id="profileSummary">Profile loading…</strong>
+<div class="muted" id="profileDetails"></div>
 </div>
 
 <section class="metrics">
-  <div class="card metric">
-    <label>Current Weight</label>
-    <div class="value" id="currentWeight">—</div>
-    <div class="muted" id="weightDate"></div>
-  </div>
-
-  <div class="card metric">
-    <label>Age</label>
-    <div class="value" id="ageValue">—</div>
-    <div class="muted">Calculated from birthdate</div>
-  </div>
-
-  <div class="card metric bmi">
-    <label>Current BMI</label>
-    <div class="value" id="bmiValue">—</div>
-    <div class="muted" id="bmiStatus">Based on current weight</div>
-  </div>
+<div class="card metric"><label>Current Weight</label><div class="value" id="currentWeight">—</div><div class="muted" id="weightDate"></div></div>
+<div class="card metric"><label>Age</label><div class="value" id="ageValue">—</div><div class="muted">Calculated from birthdate</div></div>
+<div class="card metric bmi"><label>Current BMI</label><div class="value" id="bmiValue">—</div><div class="muted" id="bmiStatus">Based on current weight</div></div>
 </section>
 
 <div class="lowkey">
-  <span id="changeFirst">Since first record: —</span>
-  <span id="changePrevious">Since previous record: —</span>
-  <span id="targetProgress">Target progress: —</span>
+<span id="changeFirst">Since first record: —</span>
+<span id="changePrevious">Since previous record: —</span>
+<span id="targetProgress">Target progress: —</span>
 </div>
 
 <section class="panel">
-  <div class="panel-head">
-    <div>
-      <h2>Weight Trend</h2>
-      <div class="muted">Weight (kg) over time</div>
-    </div>
-    <div class="muted" id="chartCount"></div>
-  </div>
-  <div class="chart-wrap">
-    <canvas id="weightChart"></canvas>
-  </div>
+<div class="panel-head"><div><h2>Weight Trend</h2><div class="muted">Weight (kg) over time</div></div><div class="muted" id="chartCount"></div></div>
+<div class="chart-wrap"><canvas id="weightChart"></canvas></div>
 </section>
 
 <section class="panel">
-  <div class="panel-head">
-    <div>
-      <h2>Add Weight Entry</h2>
-      <div class="muted">Date and time are recorded automatically</div>
-    </div>
-  </div>
-
-  <form id="addForm" class="add-grid">
-    <div class="field">
-      <label for="weightInput">WEIGHT (KG)</label>
-      <input type="number" id="weightInput" placeholder="e.g. 84.50" min="0.01" max="1000" step="0.01" required>
-    </div>
-    <button type="submit" id="addBtn">＋ Add Weight</button>
-  </form>
+<div class="panel-head"><div><h2>Add Weight Entry</h2><div class="muted">Date and time are recorded automatically</div></div></div>
+<form id="addForm" class="add-grid">
+<div class="field"><label for="weightInput">WEIGHT (KG)</label><input type="number" id="weightInput" placeholder="e.g. 84.50" min="0.01" max="1000" step="0.01" required></div>
+<button type="submit" id="addBtn">＋ Add Weight</button>
+</form>
 </section>
 
 <section class="panel">
-  <div class="panel-head">
-    <div>
-      <h2>Weight History</h2>
-      <div class="muted">All entries, newest first</div>
-    </div>
-  </div>
-
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>Date & Time</th>
-          <th>Weight</th>
-          <th>BMI</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="historyBody">
-        <tr><td colspan="4" class="empty">Loading records…</td></tr>
-      </tbody>
-    </table>
-  </div>
+<div class="panel-head"><div><h2>Weight History</h2><div class="muted">All entries, newest first</div></div></div>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Date &amp; Time</th><th>Weight</th><th>BMI</th><th>Actions</th></tr></thead>
+<tbody id="historyBody"><tr><td colspan="4" class="empty">Loading records…</td></tr></tbody>
+</table>
+</div>
 </section>
-
-<footer>Firebase Cloud Firestore · Google Authentication</footer>
+<footer>Firebase Cloud Firestore · Secure account sign-in</footer>
 </div>
 
-<!-- PROFILE MODAL -->
 <div class="modal" id="profileModal">
-  <div class="modal-box">
-    <h2 id="profileTitle">Set Up Profile</h2>
-    <p>Your profile is saved to your Firebase account.</p>
-
-    <form id="profileForm">
-      <div class="modal-fields">
-        <div class="field">
-          <label for="birthdate">BIRTHDATE</label>
-          <input type="date" id="birthdate" required>
-        </div>
-
-        <div class="field">
-          <label for="height">HEIGHT (CM)</label>
-          <input type="number" id="height" min="50" max="250" step="0.01" required>
-        </div>
-
-        <div class="field">
-          <label for="target">TARGET WEIGHT (KG)</label>
-          <input type="number" id="target" min="0.01" max="1000" step="0.01" required>
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="secondary" id="cancelProfile">Cancel</button>
-        <button type="submit">Save Profile</button>
-      </div>
-    </form>
-  </div>
+<div class="modal-box">
+<h2 id="profileTitle">Set Up Profile</h2>
+<p>Your profile is saved to your Firebase account.</p>
+<form id="profileForm">
+<div class="modal-fields">
+<div class="field"><label for="birthdate">BIRTHDATE</label><input type="date" id="birthdate" required></div>
+<div class="field"><label for="height">HEIGHT (CM)</label><input type="number" id="height" min="50" max="250" step="0.01" required></div>
+<div class="field"><label for="target">TARGET WEIGHT (KG)</label><input type="number" id="target" min="0.01" max="1000" step="0.01" required></div>
+</div>
+<div class="modal-actions"><button type="button" class="secondary" id="cancelProfile">Cancel</button><button type="submit">Save Profile</button></div>
+</form>
+</div>
 </div>
 
-<!-- EDIT ENTRY MODAL -->
 <div class="modal" id="editModal">
-  <div class="modal-box">
-    <h2>Edit Weight Entry</h2>
-    <p>Change the weight or original recording date and time.</p>
-
-    <form id="editForm">
-      <div class="modal-fields">
-        <div class="field">
-          <label for="editWeight">WEIGHT (KG)</label>
-          <input type="number" id="editWeight" min="0.01" max="1000" step="0.01" required>
-        </div>
-
-        <div class="field">
-          <label for="editDate">DATE & TIME</label>
-          <input type="datetime-local" id="editDate" required>
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="secondary" id="cancelEdit">Cancel</button>
-        <button type="submit">Save Changes</button>
-      </div>
-    </form>
-  </div>
+<div class="modal-box">
+<h2>Edit Weight Entry</h2>
+<p>Change the weight or original recording date and time.</p>
+<form id="editForm">
+<div class="modal-fields">
+<div class="field"><label for="editWeight">WEIGHT (KG)</label><input type="number" id="editWeight" min="0.01" max="1000" step="0.01" required></div>
+<div class="field"><label for="editDate">DATE &amp; TIME</label><input type="datetime-local" id="editDate" required></div>
+</div>
+<div class="modal-actions"><button type="button" class="secondary" id="cancelEdit">Cancel</button><button type="submit">Save Changes</button></div>
+</form>
+</div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
 import {
   getAuth,
   GoogleAuthProvider,
-  signInWithRedirect,
-  getRedirectResult,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   signOut,
   setPersistence,
   browserLocalPersistence,
@@ -344,7 +278,6 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyBAvepT8b3FTMreXY-3uu0SN57Na0n1ifM",
   authDomain: "versapad-e498a.firebaseapp.com",
@@ -356,14 +289,11 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
-// Persistent IndexedDB cache enables Firestore reads and queued writes offline.
 const db = initializeFirestore(app, {
   localCache: persistentLocalCache({
     tabManager: persistentSingleTabManager()
   })
 });
-
 const $ = id => document.getElementById(id);
 
 let user = null;
@@ -376,7 +306,6 @@ let stopEntries = null;
 const profileRef = () => doc(db, "users", user.uid, "data", "profile");
 const entriesRef = () => collection(db, "users", user.uid, "entries");
 const entryRef = id => doc(db, "users", user.uid, "entries", id);
-
 const fmt = n => Number(n).toFixed(2);
 
 function status(message, error=false) {
@@ -386,57 +315,39 @@ function status(message, error=false) {
 
 function friendlyError(error) {
   const code = error?.code || "";
-
   const messages = {
-    "auth/operation-not-allowed":
-      "Enable Google sign-in in Firebase Authentication → Sign-in method.",
-
-    "auth/unauthorized-domain":
-      "Add this website's domain under Firebase Authentication → Settings → Authorized domains.",
-
-    "auth/popup-blocked":
-      "Google sign-in was blocked. Please try again.",
-
-    "auth/network-request-failed":
-      "A network error interrupted Google sign-in. Check your connection and try again.",
-
-    "permission-denied":
-      "Firestore rejected the request. Check that your Firestore security rules allow signed-in users to access their own UID folder.",
-
-    "unavailable":
-      "Firebase is temporarily unavailable. Check your internet connection and try again.",
-
-    "failed-precondition":
-      "Firestore may not be initialized or the required database setup is incomplete."
+    "auth/operation-not-allowed":"This sign-in method is not enabled in Firebase Authentication.",
+    "auth/unauthorized-domain":"Add this website's domain under Firebase Authentication → Settings → Authorized domains.",
+    "auth/popup-blocked":"The sign-in window was blocked. Allow pop-ups for this website and try again.",
+    "auth/popup-closed-by-user":"The Google sign-in window was closed before sign-in finished.",
+    "auth/cancelled-popup-request":"Another sign-in window is already open. Please try again.",
+    "auth/invalid-credential":"The email or password is incorrect.",
+    "auth/user-not-found":"No account was found for this email. Create an account first.",
+    "auth/wrong-password":"The email or password is incorrect.",
+    "auth/email-already-in-use":"An account already exists with this email. Try signing in instead.",
+    "auth/weak-password":"Choose a stronger password with at least 6 characters.",
+    "auth/invalid-email":"Enter a valid email address.",
+    "auth/too-many-requests":"Too many attempts. Please wait a while and try again.",
+    "auth/network-request-failed":"A network error interrupted sign-in. Check your connection and try again.",
+    "permission-denied":"Firestore rejected the request. Check your Firestore security rules.",
+    "unavailable":"Firebase is temporarily unavailable. Check your internet connection.",
+    "failed-precondition":"Firestore may not be initialized or the required database setup is incomplete."
   };
-
   return messages[code] || error?.message || "Unknown Firebase error";
 }
 
 function ageFrom(date) {
   if (!date) return null;
-
   const b = new Date(date + "T00:00:00");
   const n = new Date();
-
   if (Number.isNaN(b.getTime()) || b > n) return null;
-
   let a = n.getFullYear() - b.getFullYear();
-
-  if (
-    n.getMonth() < b.getMonth() ||
-    (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())
-  ) {
-    a--;
-  }
-
+  if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--;
   return a;
 }
 
 function bmi(weight) {
-  return profile
-    ? weight / Math.pow(Number(profile.height) / 100, 2)
-    : null;
+  return profile ? weight / Math.pow(Number(profile.height) / 100, 2) : null;
 }
 
 function classification(value) {
@@ -483,62 +394,40 @@ function openProfile(firstSetup=false) {
   $("birthdate").value = profile?.birthdate || "";
   $("height").value = profile ? fmt(profile.height) : "";
   $("target").value = profile ? fmt(profile.targetWeight) : "";
-
   $("cancelProfile").classList.toggle("hidden", firstSetup);
   showModal("profileModal");
 }
 
-/* GOOGLE AUTHENTICATION */
+/* AUTHENTICATION */
 
 async function start() {
   try {
-    status("Checking your Google sign-in…");
-
+    status("Checking your sign-in…");
     await setPersistence(auth, browserLocalPersistence);
-
-    // Complete a Google redirect sign-in if the user has just returned.
-    try {
-      await getRedirectResult(auth);
-    } catch (redirectError) {
-      console.error("Google sign-in redirect error:", redirectError);
-      $("authMessage").textContent = friendlyError(redirectError);
-    }
 
     onAuthStateChanged(auth, async currentUser => {
       if (!currentUser) {
         user = null;
-
         if (stopProfile) stopProfile();
         if (stopEntries) stopEntries();
-
         $("appShell").classList.add("hidden");
         $("authScreen").classList.remove("hidden");
-
         status("Sign in required");
         return;
       }
 
       user = currentUser;
-
       $("authScreen").classList.add("hidden");
       $("appShell").classList.remove("hidden");
 
-      status(
-        navigator.onLine
-          ? "Signed in · Connecting to Firebase…"
-          : "Offline · Checking saved data"
-      );
+      status(navigator.onLine ? "Signed in · Connecting to Firebase…" : "Offline · Checking saved data");
 
       try {
         await loadCloudData();
       } catch (error) {
         console.error("Unable to load account data:", error);
         status("Unable to load data: " + friendlyError(error), true);
-
-        alert(
-          "Unable to load your tracker data.\n\n" +
-          friendlyError(error)
-        );
+        alert("Unable to load your tracker data.\n\n" + friendlyError(error));
       }
     }, error => {
       console.error("Authentication state error:", error);
@@ -549,26 +438,92 @@ async function start() {
   } catch (error) {
     console.error("Firebase initialization error:", error);
     $("authMessage").textContent = friendlyError(error);
-    status("Firebase error: " + friendlyError(error), true);
   }
+}
+
+async function showAuthError(error) {
+  console.error("Authentication error:", error);
+  $("authMessage").textContent = friendlyError(error);
 }
 
 $("googleSignInBtn").onclick = async () => {
   const button = $("googleSignInBtn");
-
   button.disabled = true;
-  $("authMessage").textContent = "Redirecting to Google…";
+  $("authMessage").textContent = "Opening Google sign-in…";
 
   try {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({prompt:"select_account"});
-
-    await signInWithRedirect(auth, provider);
-
+    await signInWithPopup(auth, provider);
   } catch (error) {
-    console.error("Google sign-in failed:", error);
-    $("authMessage").textContent = friendlyError(error);
+    await showAuthError(error);
+  } finally {
     button.disabled = false;
+  }
+};
+
+$("emailAuthForm").onsubmit = async e => {
+  e.preventDefault();
+
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  const button = $("emailSignInBtn");
+
+  button.disabled = true;
+  $("authMessage").textContent = "Signing in…";
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    await showAuthError(error);
+  } finally {
+    button.disabled = false;
+  }
+};
+
+$("emailSignUpBtn").onclick = async () => {
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  if (!email || !$("authEmail").checkValidity()) {
+    $("authMessage").textContent = "Enter a valid email address first.";
+    $("authEmail").focus();
+    return;
+  }
+
+  if (password.length < 6) {
+    $("authMessage").textContent = "Choose a password with at least 6 characters.";
+    $("authPassword").focus();
+    return;
+  }
+
+  const button = $("emailSignUpBtn");
+  button.disabled = true;
+  $("authMessage").textContent = "Creating your account…";
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    await showAuthError(error);
+  } finally {
+    button.disabled = false;
+  }
+};
+
+$("forgotPasswordBtn").onclick = async () => {
+  const email = $("authEmail").value.trim();
+
+  if (!email || !$("authEmail").checkValidity()) {
+    $("authMessage").textContent = "Enter your email address first, then tap Forgot password.";
+    $("authEmail").focus();
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    $("authMessage").textContent = "Password reset email sent. Check your inbox.";
+  } catch (error) {
+    await showAuthError(error);
   }
 };
 
@@ -583,11 +538,10 @@ $("signOutBtn").onclick = async () => {
   }
 };
 
-/* FIRESTORE DATA */
+/* FIRESTORE */
 
 async function loadCloudData() {
   const snap = await getDoc(profileRef());
-
   profile = snap.exists() ? snap.data() : null;
 
   if (!profile) openProfile(true);
@@ -604,18 +558,10 @@ async function loadCloudData() {
   });
 
   stopEntries = onSnapshot(entriesRef(), s => {
-    entries = s.docs.map(d => ({
-      id:d.id,
-      ...d.data()
-    }));
-
-    entries.sort((a,b) =>
-      new Date(a.timestamp) - new Date(b.timestamp)
-    );
-
+    entries = s.docs.map(d => ({id:d.id, ...d.data()}));
+    entries.sort((a,b) => new Date(a.timestamp) - new Date(b.timestamp));
     render();
     status("Connected · Cloud data synchronized");
-
   }, e => {
     console.error(e);
     status("Records read error: " + friendlyError(e), true);
@@ -634,36 +580,21 @@ $("profileForm").onsubmit = async e => {
   const height = Number($("height").value);
   const targetWeight = Number($("target").value);
 
-  if (
-    !birthdate ||
-    ageFrom(birthdate) === null ||
-    height < 50 ||
-    height > 250 ||
-    targetWeight <= 0
-  ) {
+  if (!birthdate || ageFrom(birthdate) === null || height < 50 || height > 250 || targetWeight <= 0) {
     alert("Enter a valid birthdate, height, and target weight.");
     return;
   }
 
   try {
-    const savePromise = setDoc(
-      profileRef(),
-      {
-        birthdate,
-        height:Number(fmt(height)),
-        targetWeight:Number(fmt(targetWeight)),
-        updatedAt:serverTimestamp()
-      },
-      {merge:true}
-    );
+    const savePromise = setDoc(profileRef(), {
+      birthdate,
+      height:Number(fmt(height)),
+      targetWeight:Number(fmt(targetWeight)),
+      updatedAt:serverTimestamp()
+    }, {merge:true});
 
     hideModal("profileModal");
-
-    status(
-      navigator.onLine
-        ? "Profile saved · Syncing with Firebase"
-        : "Profile saved on this device · Will sync when online"
-    );
+    status(navigator.onLine ? "Profile saved · Syncing with Firebase" : "Profile saved on this device · Will sync when online");
 
     savePromise.catch(error => {
       console.error(error);
@@ -704,12 +635,7 @@ $("addForm").onsubmit = async e => {
     });
 
     $("weightInput").value = "";
-
-    status(
-      navigator.onLine
-        ? "Entry saved · Syncing with Firebase"
-        : "Entry saved on this device · Will sync when online"
-    );
+    status(navigator.onLine ? "Entry saved · Syncing with Firebase" : "Entry saved on this device · Will sync when online");
 
     savePromise.catch(error => {
       console.error(error);
@@ -719,13 +645,12 @@ $("addForm").onsubmit = async e => {
   } catch (error) {
     console.error(error);
     alert("Unable to add entry:\n" + friendlyError(error));
-
   } finally {
     $("addBtn").disabled = false;
   }
 };
 
-/* EDIT AND DELETE WEIGHT */
+/* EDIT AND DELETE */
 
 $("historyBody").onclick = async e => {
   const edit = e.target.closest("[data-edit]");
@@ -736,29 +661,19 @@ $("historyBody").onclick = async e => {
     if (!item) return;
 
     editingId = item.id;
-
     $("editWeight").value = fmt(item.weight);
     $("editDate").value = localDateTime(item.timestamp);
-
     showModal("editModal");
   }
 
   if (remove) {
     const item = entries.find(x => x.id === remove.dataset.delete);
 
-    if (
-      !item ||
-      !confirm(`Delete ${fmt(item.weight)} kg recorded on ${dateFormat(item.timestamp)}?`)
-    ) return;
+    if (!item || !confirm(`Delete ${fmt(item.weight)} kg recorded on ${dateFormat(item.timestamp)}?`)) return;
 
     try {
       const removePromise = deleteDoc(entryRef(item.id));
-
-      status(
-        navigator.onLine
-          ? "Deletion queued · Syncing with Firebase"
-          : "Deletion saved on this device · Will sync when online"
-      );
+      status(navigator.onLine ? "Deletion queued · Syncing with Firebase" : "Deletion saved on this device · Will sync when online");
 
       removePromise.catch(error => {
         console.error(error);
@@ -780,11 +695,7 @@ $("editForm").onsubmit = async e => {
   const weight = Number($("editWeight").value);
   const date = new Date($("editDate").value);
 
-  if (
-    !(weight > 0) ||
-    weight > 1000 ||
-    Number.isNaN(date.getTime())
-  ) {
+  if (!(weight > 0) || weight > 1000 || Number.isNaN(date.getTime())) {
     alert("Enter a valid weight and date/time.");
     return;
   }
@@ -797,12 +708,7 @@ $("editForm").onsubmit = async e => {
     });
 
     hideModal("editModal");
-
-    status(
-      navigator.onLine
-        ? "Entry updated · Syncing with Firebase"
-        : "Update saved on this device · Will sync when online"
-    );
+    status(navigator.onLine ? "Entry updated · Syncing with Firebase" : "Update saved on this device · Will sync when online");
 
     updatePromise.catch(error => {
       console.error(error);
@@ -822,30 +728,20 @@ function render() {
 
   if (profile) {
     $("profileSummary").textContent = "Profile saved";
-
-    $("profileDetails").textContent =
-      `Birthdate: ${profile.birthdate} · Height: ${fmt(profile.height)} cm · Target: ${fmt(profile.targetWeight)} kg`;
-
+    $("profileDetails").textContent = `Birthdate: ${profile.birthdate} · Height: ${fmt(profile.height)} cm · Target: ${fmt(profile.targetWeight)} kg`;
     $("ageValue").textContent = ageFrom(profile.birthdate) ?? "—";
-
   } else {
     $("profileSummary").textContent = "Profile not set up";
-    $("profileDetails").textContent =
-      "Enter your birthdate, height, and target weight.";
-
+    $("profileDetails").textContent = "Enter your birthdate, height, and target weight.";
     $("ageValue").textContent = "—";
   }
 
-  $("currentWeight").textContent =
-    latest ? fmt(latest.weight) + " kg" : "—";
-
-  $("weightDate").textContent =
-    latest ? dateFormat(latest.timestamp) : "No entries yet";
+  $("currentWeight").textContent = latest ? fmt(latest.weight) + " kg" : "—";
+  $("weightDate").textContent = latest ? dateFormat(latest.timestamp) : "No entries yet";
 
   if (latest && profile) {
     $("bmiValue").textContent = fmt(bmi(latest.weight));
     $("bmiStatus").textContent = classification(bmi(latest.weight));
-
   } else {
     $("bmiValue").textContent = "—";
     $("bmiStatus").textContent = "Based on current weight";
@@ -853,30 +749,17 @@ function render() {
 
   if (entries.length) {
     const first = entries[0];
+    const previous = entries.length > 1 ? entries[entries.length-2] : null;
 
-    const previous =
-      entries.length > 1
-        ? entries[entries.length-2]
-        : null;
-
-    $("changeFirst").innerHTML =
-      `Since first record: <strong>${signed(latest.weight-first.weight)} kg</strong>`;
-
-    $("changePrevious").innerHTML =
-      `Since previous record: <strong>${previous ? signed(latest.weight-previous.weight)+" kg" : "—"}</strong>`;
+    $("changeFirst").innerHTML = `Since first record: <strong>${signed(latest.weight-first.weight)} kg</strong>`;
+    $("changePrevious").innerHTML = `Since previous record: <strong>${previous ? signed(latest.weight-previous.weight)+" kg" : "—"}</strong>`;
 
     if (profile) {
       const distance = Math.abs(first.weight-profile.targetWeight);
       const moved = Math.abs(first.weight-latest.weight);
+      const progress = distance === 0 ? 100 : Math.max(0,Math.min(100,moved/distance*100));
 
-      const progress =
-        distance === 0
-          ? 100
-          : Math.max(0,Math.min(100,moved/distance*100));
-
-      $("targetProgress").innerHTML =
-        `Target progress: <strong>${fmt(progress)}%</strong> (${fmt(Math.abs(latest.weight-profile.targetWeight))} kg to target)`;
-
+      $("targetProgress").innerHTML = `Target progress: <strong>${fmt(progress)}%</strong> (${fmt(Math.abs(latest.weight-profile.targetWeight))} kg to target)`;
     } else {
       $("targetProgress").textContent = "Target progress: —";
     }
@@ -894,25 +777,21 @@ function render() {
 /* WEIGHT HISTORY */
 
 function renderTable() {
-  const rows = [...entries].sort(
-    (a,b) => new Date(b.timestamp)-new Date(a.timestamp)
-  );
+  const rows = [...entries].sort((a,b) => new Date(b.timestamp)-new Date(a.timestamp));
 
-  $("historyBody").innerHTML = rows.length
-    ? rows.map(e => `
-      <tr>
-        <td>${dateFormat(e.timestamp)}</td>
-        <td><strong>${fmt(e.weight)} kg</strong></td>
-        <td>${profile ? fmt(bmi(e.weight)) : "—"}</td>
-        <td>
-          <div class="row-actions">
-            <button class="secondary" data-edit="${e.id}">Edit</button>
-            <button class="danger" data-delete="${e.id}">Delete</button>
-          </div>
-        </td>
-      </tr>
-    `).join("")
-    : `<tr><td colspan="4" class="empty">No weight entries yet.</td></tr>`;
+  $("historyBody").innerHTML = rows.length ? rows.map(e => `
+    <tr>
+      <td>${dateFormat(e.timestamp)}</td>
+      <td><strong>${fmt(e.weight)} kg</strong></td>
+      <td>${profile ? fmt(bmi(e.weight)) : "—"}</td>
+      <td>
+        <div class="row-actions">
+          <button class="secondary" data-edit="${e.id}">Edit</button>
+          <button class="danger" data-delete="${e.id}">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="4" class="empty">No weight entries yet.</td></tr>`;
 }
 
 /* WEIGHT TREND CHART */
@@ -926,7 +805,6 @@ function drawChart() {
   canvas.height = Math.max(1,Math.round(rect.height*dpr));
 
   const ctx = canvas.getContext("2d");
-
   ctx.setTransform(dpr,0,0,dpr,0,0);
 
   const w = rect.width;
@@ -938,25 +816,20 @@ function drawChart() {
   const cw = w-pad.l-pad.r;
   const ch = h-pad.t-pad.b;
 
-  const data = [...entries].sort(
-    (a,b) => new Date(a.timestamp)-new Date(b.timestamp)
-  );
-
-  $("chartCount").textContent =
-    `${data.length} ${data.length===1?"entry":"entries"}`;
+  const data = [...entries].sort((a,b) => new Date(a.timestamp)-new Date(b.timestamp));
+  $("chartCount").textContent = `${data.length} ${data.length===1?"entry":"entries"}`;
 
   ctx.font = "11px Arial";
   ctx.fillStyle = "#8290a4";
   ctx.strokeStyle = "#edf0f5";
 
   if (!data.length) {
-    ctx.textAlign = "center";
+    ctx.textAlign="center";
     ctx.fillText("Your weight trend will appear here",w/2,h/2);
     return;
   }
 
   const vals = data.map(e=>Number(e.weight));
-
   const min = Math.min(...vals);
   const max = Math.max(...vals);
   const spread = max-min || 1;
@@ -964,15 +837,10 @@ function drawChart() {
   const low = Math.max(0,min-spread*.2);
   const high = max+spread*.2;
 
-  const x = i =>
-    data.length===1
-      ? pad.l+cw/2
-      : pad.l+i/(data.length-1)*cw;
+  const x = i => data.length===1 ? pad.l+cw/2 : pad.l+i/(data.length-1)*cw;
+  const y = v => pad.t+(high-v)/(high-low)*ch;
 
-  const y = v =>
-    pad.t+(high-v)/(high-low)*ch;
-
-  for(let i=0;i<=4;i++) {
+  for(let i=0;i<=4;i++){
     const v=low+(high-low)*i/4;
     const yy=y(v);
 
@@ -985,37 +853,18 @@ function drawChart() {
     ctx.fillText(fmt(v),pad.l-8,yy+4);
   }
 
-  [...new Set([
-    0,
-    Math.floor((data.length-1)/2),
-    data.length-1
-  ])].forEach(i=>{
-    ctx.textAlign =
-      i===0
-        ? "left"
-        : i===data.length-1
-          ? "right"
-          : "center";
-
+  [...new Set([0,Math.floor((data.length-1)/2),data.length-1])].forEach(i=>{
+    ctx.textAlign=i===0?"left":i===data.length-1?"right":"center";
     ctx.fillText(
-      new Date(data[i].timestamp).toLocaleDateString(
-        [],
-        {month:"short",day:"numeric"}
-      ),
+      new Date(data[i].timestamp).toLocaleDateString([],{month:"short",day:"numeric"}),
       x(i),
       h-10
     );
   });
 
-  if(data.length>1) {
+  if(data.length>1){
     ctx.beginPath();
-
-    data.forEach((e,i)=>
-      i===0
-        ? ctx.moveTo(x(i),y(e.weight))
-        : ctx.lineTo(x(i),y(e.weight))
-    );
-
+    data.forEach((e,i)=>i===0?ctx.moveTo(x(i),y(e.weight)):ctx.lineTo(x(i),y(e.weight)));
     ctx.strokeStyle="#4263eb";
     ctx.lineWidth=2.5;
     ctx.lineJoin="round";
@@ -1039,11 +888,10 @@ function drawChart() {
 function download(content,name,type) {
   const blob = new Blob([content],{type});
   const url = URL.createObjectURL(blob);
-
   const a = document.createElement("a");
+
   a.href=url;
   a.download=name;
-
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1057,31 +905,28 @@ $("csvBtn").onclick = () => {
     ...entries.map(e=>[
       dateFormat(e.timestamp),
       fmt(e.weight),
-      profile ? fmt(bmi(e.weight)) : ""
+      profile?fmt(bmi(e.weight)):""
     ])
   ];
 
-  const csv = "\uFEFF" +
-    rows.map(r=>
-      r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")
-    ).join("\r\n");
+  const csv = "\uFEFF"+rows.map(r=>
+    r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")
+  ).join("\r\n");
 
   download(csv,"weight-history.csv","text/csv;charset=utf-8");
 };
 
-$("backupBtn").onclick = () => {
-  download(
-    JSON.stringify({
-      app:"Weight & BMI Tracker",
-      version:1,
-      exportedAt:new Date().toISOString(),
-      profile,
-      entries
-    },null,2),
-    "weight-bmi-backup.json",
-    "application/json"
-  );
-};
+$("backupBtn").onclick = () => download(
+  JSON.stringify({
+    app:"Weight & BMI Tracker",
+    version:1,
+    exportedAt:new Date().toISOString(),
+    profile,
+    entries
+  },null,2),
+  "weight-bmi-backup.json",
+  "application/json"
+);
 
 /* JSON RESTORE */
 
@@ -1089,19 +934,12 @@ $("restoreBtn").onclick = () => $("restoreFile").click();
 
 $("restoreFile").onchange = async e => {
   const file=e.target.files[0];
-
-  if(!file) return;
+  if(!file)return;
 
   try {
     const backup=JSON.parse(await file.text());
 
-    if(
-      !backup.profile ||
-      !Array.isArray(backup.entries) ||
-      !backup.profile.birthdate ||
-      !(Number(backup.profile.height)>0) ||
-      !(Number(backup.profile.targetWeight)>0)
-    ) {
+    if(!backup.profile || !Array.isArray(backup.entries) || !backup.profile.birthdate || !(Number(backup.profile.height)>0) || !(Number(backup.profile.targetWeight)>0)) {
       throw new Error("The selected file is not a valid tracker backup.");
     }
 
@@ -1109,41 +947,24 @@ $("restoreFile").onchange = async e => {
       const weight=Number(x.weight);
       const date=new Date(x.timestamp);
 
-      if(
-        !(weight>0) ||
-        weight>1000 ||
-        Number.isNaN(date.getTime())
-      ) {
+      if(!(weight>0) || weight>1000 || Number.isNaN(date.getTime())) {
         throw new Error("Backup contains an invalid weight entry.");
       }
 
       return {
-        id:
-          typeof x.id==="string" &&
-          x.id &&
-          !x.id.includes("/")
-            ? x.id
-            : null,
+        id:typeof x.id==="string" && x.id && !x.id.includes("/") ? x.id : null,
         weight:Number(fmt(weight)),
         timestamp:date.toISOString()
       };
     });
 
-    if(
-      !confirm(
-        "Restore this backup? Your current profile and entries will be replaced."
-      )
-    ) return;
+    if(!confirm("Restore this backup? Your current profile and entries will be replaced.")) return;
 
     const existing=await getDocs(entriesRef());
 
-    for(let i=0;i<existing.docs.length;i+=450) {
+    for(let i=0;i<existing.docs.length;i+=450){
       const batch=writeBatch(db);
-
-      existing.docs
-        .slice(i,i+450)
-        .forEach(d=>batch.delete(d.ref));
-
+      existing.docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));
       await batch.commit();
     }
 
@@ -1154,24 +975,18 @@ $("restoreFile").onchange = async e => {
       updatedAt:serverTimestamp()
     });
 
-    for(let i=0;i<normalized.length;i+=450) {
+    for(let i=0;i<normalized.length;i+=450){
       const batch=writeBatch(db);
 
-      normalized
-        .slice(i,i+450)
-        .forEach(item=>{
-          const ref =
-            item.id
-              ? entryRef(item.id)
-              : doc(entriesRef());
-
-          batch.set(ref,{
-            weight:item.weight,
-            timestamp:item.timestamp,
-            createdAt:serverTimestamp(),
-            updatedAt:serverTimestamp()
-          });
+      normalized.slice(i,i+450).forEach(item=>{
+        const ref=item.id ? entryRef(item.id) : doc(entriesRef());
+        batch.set(ref,{
+          weight:item.weight,
+          timestamp:item.timestamp,
+          createdAt:serverTimestamp(),
+          updatedAt:serverTimestamp()
         });
+      });
 
       await batch.commit();
     }
@@ -1181,7 +996,6 @@ $("restoreFile").onchange = async e => {
   } catch(error) {
     console.error(error);
     alert("Restore failed:\n"+friendlyError(error));
-
   } finally {
     e.target.value="";
   }
@@ -1190,22 +1004,14 @@ $("restoreFile").onchange = async e => {
 /* CLEAR ALL DATA */
 
 $("clearBtn").onclick = async () => {
-  if(
-    !confirm(
-      "Clear ALL profile information and weight entries? This cannot be undone. Export a backup first if needed."
-    )
-  ) return;
+  if(!confirm("Clear ALL profile information and weight entries? This cannot be undone. Export a backup first if needed.")) return;
 
   try {
     const snap=await getDocs(entriesRef());
 
-    for(let i=0;i<snap.docs.length;i+=450) {
+    for(let i=0;i<snap.docs.length;i+=450){
       const batch=writeBatch(db);
-
-      snap.docs
-        .slice(i,i+450)
-        .forEach(d=>batch.delete(d.ref));
-
+      snap.docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));
       await batch.commit();
     }
 
@@ -1221,16 +1027,9 @@ $("clearBtn").onclick = async () => {
 /* CONNECTION AND PWA */
 
 window.addEventListener("resize",drawChart);
+window.addEventListener("online", () => status("Internet restored · Syncing with Firebase"));
+window.addEventListener("offline", () => status("Offline · Cached data available; changes will sync when online"));
 
-window.addEventListener("online", () =>
-  status("Internet restored · Syncing with Firebase")
-);
-
-window.addEventListener("offline", () =>
-  status("Offline · Cached data available; changes will sync when online")
-);
-
-// Register the PWA service worker.
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
