@@ -1,81 +1,94 @@
 
-const CACHE_NAME = "weight-bmi-tracker-v1";
+const CACHE_NAME = "weight-bmi-tracker-v2";
 
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
-// Install and cache the app shell
+// Install: cache the main app files.
 self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-
-    await cache.addAll(APP_SHELL);
-
-    await self.skipWaiting();
-  })());
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
 });
 
-// Activate the new service worker
+// Activate: remove older versions of this app's cache.
 self.addEventListener("activate", event => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-
-    await Promise.all(
-      keys
-        .filter(key =>
-          key.startsWith("weight-bmi-tracker-") &&
-          key !== CACHE_NAME
+  event.waitUntil(
+    caches.keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key =>
+              key.startsWith("weight-bmi-tracker-") &&
+              key !== CACHE_NAME
+            )
+            .map(key => caches.delete(key))
         )
-        .map(key => caches.delete(key))
-    );
-
-    await self.clients.claim();
-  })());
+      )
+      .then(() => self.clients.claim())
+  );
 });
 
-// Handle requests and cache Firebase SDK modules
+// Fetch: use network first for pages, cache first for local app assets.
 self.addEventListener("fetch", event => {
   const request = event.request;
 
+  // Only handle GET requests.
   if (request.method !== "GET") return;
 
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
+  const url = new URL(request.url);
 
-    // Use cached resources first
-    const cached = await cache.match(request);
+  // Do not intercept Firebase, Google, or other external requests.
+  if (url.origin !== self.location.origin) return;
 
-    if (cached) return cached;
+  // Navigation requests: try the network first.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
 
-    try {
-      const response = await fetch(request);
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put("./index.html", copy));
+          }
 
-      // Cache successful app and Firebase CDN resources
-      if (
-        response &&
-        response.ok &&
-        (response.type === "basic" || response.type === "cors")
-      ) {
-        cache.put(request, response.clone()).catch(() => {});
-      }
+          return response;
+        })
+        .catch(async () => {
+          return (
+            await caches.match("./index.html") ||
+            await caches.match("./")
+          );
+        })
+    );
 
-      return response;
+    return;
+  }
 
-    } catch (error) {
+  // Local app assets: serve cached versions first.
+  event.respondWith(
+    caches.match(request)
+      .then(cached => {
+        if (cached) return cached;
 
-      // Show cached app if navigation occurs offline
-      if (request.mode === "navigate") {
-        return (
-          await cache.match("./index.html")
-        ) || Response.error();
-      }
+        return fetch(request).then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
 
-      throw error;
-    }
-  })());
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put(request, copy));
+          }
+
+          return response;
+        });
+      })
+  );
 });
