@@ -610,40 +610,7 @@ footer {
   </form>
 </section>
 
-<section class="panel">
-  <div class="panel-head">
-    <div>
-      <h2>Weight History</h2>
-      <div class="muted">All entries, newest first</div>
-    </div>
-
-    <div class="table-tools">
-      <input type="date" id="dateFilter"
-        aria-label="Filter by date">
-      <button class="secondary" id="clearFilter">
-        Clear Filter
-      </button>
-    </div>
-  </div>
-
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>Date & Time</th>
-          <th>Weight</th>
-          <th>BMI</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="historyBody">
-        <tr>
-          <td colspan="4" class="empty">Loading records…</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+<section class="panel"><div class="panel-head"><div><h2>Weight History</h2><div class="muted">All entries, newest first</div></div></div><div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Weight</th><th>BMI</th><th>Actions</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Loading records…</td></tr></tbody></table></div></section>
 
 <footer>
   Firebase Cloud Firestore · Anonymous Authentication
@@ -1416,45 +1383,13 @@ function render() {
 // ============================================
 
 function renderTable() {
+  const rows = [...entries].sort((a,b) => new Date(b.timestamp)-new Date(a.timestamp));
 
-  const filter = $("dateFilter").value;
-
-  const rows = [...entries]
-    .sort(
-      (a,b) =>
-        new Date(b.timestamp)-new Date(a.timestamp)
-    )
-    .filter(e =>
-      !filter ||
-      new Date(e.timestamp).toLocaleDateString("en-CA") === filter
-    );
-
-  $("historyBody").innerHTML = rows.length
-
-    ? rows.map(e => `
-      <tr>
-        <td>${dateFormat(e.timestamp)}</td>
-        <td><strong>${fmt(e.weight)} kg</strong></td>
-        <td>${profile ? fmt(bmi(e.weight)) : "—"}</td>
-        <td>
-          <div class="row-actions">
-            <button class="secondary" data-edit="${e.id}">Edit</button>
-            <button class="danger" data-delete="${e.id}">Delete</button>
-          </div>
-        </td>
-      </tr>
-    `).join("")
-
-    : `<tr><td colspan="4" class="empty">${filter ? "No entries for this date." : "No weight entries yet."}</td></tr>`;
+  $("historyBody").innerHTML = rows.length ? rows.map(e => `
+    <tr><td>${dateFormat(e.timestamp)}</td><td><strong>${fmt(e.weight)} kg</strong></td><td>${profile ? fmt(bmi(e.weight)) : "—"}</td>
+    <td><div class="row-actions"><button class="secondary" data-edit="${e.id}">Edit</button><button class="danger" data-delete="${e.id}">Delete</button></div></td></tr>
+  `).join("") : `<tr><td colspan="4" class="empty">No weight entries yet.</td></tr>`;
 }
-
-$("dateFilter").onchange = renderTable;
-
-$("clearFilter").onclick = () => {
-  $("dateFilter").value = "";
-  renderTable();
-};
-
 
 // ============================================
 // 13. WEIGHT TREND GRAPH
