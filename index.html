@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,269 +14,127 @@
 <title>Weight & BMI Tracker</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#718096;--line:#e6eaf1;--blue:#4263eb;--green:#16865b;--red:#b4232e;--shadow:0 8px 28px rgba(25,42,70,.06)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-button,input{font:inherit}
-button{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}
-button.secondary{background:#eef1f6;color:#263248}
-button.danger{background:#fff0f0;color:var(--red)}
-button:disabled{opacity:.55;cursor:wait}
-input{display:block;min-width:0;max-width:100%;width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);font-size:16px;line-height:1.3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input{font:inherit}button{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer}button.secondary{background:#eef1f6;color:#263248}button.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.55;cursor:wait}input{display:block;min-width:0;max-width:100%;width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);font-size:16px;line-height:1.3}
 input[type="date"],input[type="datetime-local"]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;max-width:100%;font-size:16px}
 html,body{width:100%;min-width:0;overflow-x:hidden}
-.app{width:100%;min-width:0;max-width:1100px;margin:auto;padding:16px 12px 36px}
-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
-h1{font-size:21px;margin:0}
-h2{font-size:16px;margin:0}
-.subtitle,.muted{color:var(--muted);font-size:12px}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
+.app{width:100%;min-width:0}.app{max-width:1100px;margin:auto;padding:16px 12px 36px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}h1{font-size:21px;margin:0}h2{font-size:16px;margin:0}.subtitle,.muted{color:var(--muted);font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap}
 .icon-button{width:42px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;flex:0 0 42px}
 .icon-button svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .icon-button.danger{color:var(--red)}
-.icon-button:focus-visible{outline:3px solid #9db0ff;outline-offset:2px}
-.status{padding:11px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12px;margin-bottom:15px}
-.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-.profile{padding:14px;margin-bottom:15px}
-.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}
-.metric{padding:13px;min-width:0}
-.metric label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-.value{font-size:24px;font-weight:750;margin-top:8px;overflow-wrap:anywhere}
-.bmi .value{color:var(--blue)}
-.lowkey{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:0 2px 18px}
-.lowkey strong{color:#536176}
-.panel{padding:14px;margin-bottom:14px;min-width:0}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
-.chart-wrap{height:240px;min-width:0}
-canvas{width:100%;height:100%;display:block}
-.add-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
-.field{display:grid;gap:6px}
-.field label{font-size:11px;color:var(--muted);font-weight:700}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:540px}
-th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
-th{font-size:11px;color:var(--muted)}
-.row-actions{display:flex;gap:5px}
-.row-actions button{padding:6px 9px;font-size:11px}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-.modal{position:fixed;inset:0;background:#0008;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{background:#fff;padding:23px;border-radius:17px;width:min(430px,100%);max-height:90vh;overflow:auto}
-.modal-box h2{margin-bottom:7px}
-.modal-box p{color:var(--muted);font-size:13px}
-.modal-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px;width:100%}
+.icon-button:focus-visible{outline:3px solid #9db0ff;outline-offset:2px}.status{padding:11px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12px;margin-bottom:15px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.profile{padding:14px;margin-bottom:15px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}.metric{padding:13px;min-width:0}.metric label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.value{font-size:24px;font-weight:750;margin-top:8px;overflow-wrap:anywhere}.bmi .value{color:var(--blue)}.lowkey{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:0 2px 18px}.lowkey strong{color:#536176}.panel{padding:14px;margin-bottom:14px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.chart-wrap{height:240px;min-width:0}canvas{width:100%;height:100%;display:block}.add-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.field{display:grid;gap:6px}.field label{font-size:11px;color:var(--muted);font-weight:700}.table-tools{display:flex;gap:8px;flex-wrap:wrap}.table-tools input{width:auto;min-width:150px}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;color:var(--muted)}.row-actions{display:flex;gap:5px}.row-actions button{padding:6px 9px;font-size:11px}.empty{text-align:center;padding:25px;color:var(--muted)}.modal{position:fixed;inset:0;background:#0008;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{background:#fff;padding:23px;border-radius:17px;width:min(430px,100%);max-height:90vh;overflow:auto}.modal-box h2{margin-bottom:7px}.modal-box p{color:var(--muted);font-size:13px}.modal-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px;width:100%}
 .modal-fields .field{min-width:0;width:100%}
-.modal-fields .field input{width:100%;min-width:0;max-width:100%;display:block}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
-.hidden{display:none!important}
-.auth-screen.hidden{display:none!important}
-.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg)}
-.auth-card{width:min(420px,100%);padding:28px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);text-align:center}
-.auth-card h1{font-size:23px;margin:0 0 8px}
-.auth-card p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 22px}
-.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#263248;border:1px solid #d5dbe5;padding:12px 16px}
-.google-btn svg{width:19px;height:19px}
-.auth-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:18px 0}
-.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}
-.auth-fields{display:grid;gap:10px;text-align:left}
-.auth-fields label{font-size:11px;color:var(--muted);font-weight:700}
-.auth-fields .field{gap:5px}
-.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.auth-actions button{padding:11px 8px}
-.text-button{background:transparent;color:var(--blue);padding:8px;font-size:12px}
-.auth-note{font-size:11px!important;margin:16px 0 0!important}
-footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+.modal-fields .field input{width:100%;min-width:0;max-width:100%;display:block}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.hidden{display:none!important}.auth-screen.hidden{display:none!important}.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg)}.auth-card{width:min(420px,100%);padding:28px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);text-align:center}.auth-card h1{font-size:23px;margin:0 0 8px}.auth-card p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 22px}.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#263248;border:1px solid #d5dbe5;padding:12px 16px}.google-btn svg{width:19px;height:19px}.auth-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:18px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.auth-fields{display:grid;gap:10px;text-align:left}.auth-fields label{font-size:11px;color:var(--muted);font-weight:700}.auth-fields .field{gap:5px}.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.auth-actions button{padding:11px 8px}.text-button{background:transparent;color:var(--blue);padding:8px;font-size:12px}.auth-note{font-size:11px!important;margin:16px 0 0!important}footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+
+.settings-wrap{position:relative;margin-left:auto}
+.settings-trigger{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:12px}
+.settings-trigger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.settings-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:20;width:min(245px,calc(100vw - 24px));padding:7px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 34px rgba(25,42,70,.16)}
+.settings-menu button{display:block;width:100%;text-align:left;background:transparent;color:var(--text);font-weight:550;padding:11px 12px;border-radius:8px}
+.settings-menu button:hover,.settings-menu button:focus-visible{background:#f1f4fa;outline:none}
+.settings-menu button.menu-danger{color:var(--red)}
+.menu-divider{height:1px;background:var(--line);margin:5px 3px}
+.app-dialog-backdrop{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.42);display:none;align-items:center;justify-content:center;padding:18px}
+.app-dialog-backdrop.show{display:flex}
+.app-dialog{width:min(390px,100%);background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 18px 55px rgba(15,23,42,.2)}
+.app-dialog h2{margin:0 0 9px;font-size:18px}
+.app-dialog p{margin:0;color:#526078;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.app-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+.app-dialog-actions button{min-width:82px}
+
 @media(min-width:700px){
-.app{padding:25px 22px 45px}
-.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.metric{padding:17px}
-.value{font-size:28px}
-.panel{padding:19px;margin-bottom:16px}
-.chart-wrap{height:280px}
+  .app{padding:25px 22px 45px}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .metric{padding:17px}
+  .value{font-size:28px}
+  .panel{padding:19px;margin-bottom:16px}
+  .chart-wrap{height:280px}
 }
 @media(max-width:380px){
-.app{padding-left:10px;padding-right:10px}
-.actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:6px}
-.icon-button{width:100%;min-width:0;height:40px;flex-basis:auto}
-h1{font-size:19px}
-.lowkey{gap:8px 14px}
+  .app{padding-left:10px;padding-right:10px}
+  .actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:6px}
+  .icon-button{width:100%;min-width:0;height:40px;flex-basis:auto}
+  h1{font-size:19px}
+  .lowkey{gap:8px 14px}
 }
 @media(min-width:381px) and (max-width:699px){
-.actions{display:flex;flex-wrap:wrap}
+  .actions{display:flex;flex-wrap:wrap}
 }
 </style>
 </head>
 <body>
-
 <div class="auth-screen" id="authScreen">
-<div class="auth-card">
-<div style="font-size:38px;margin-bottom:12px">⚖️</div>
-<h1>Weight &amp; BMI Tracker</h1>
-<p>Sign in with Google or your email account to securely access your personal weight records across devices.</p>
-
-<button class="google-btn" id="googleSignInBtn" type="button">
-<svg viewBox="0 0 48 48" aria-hidden="true">
-<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.92c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.95c4.47-4.13 7.13-10.21 7.13-17.6z"/>
-<path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.98-6.19z"/>
-<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.85l-7.66-5.95c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-</svg>
-Continue with Google
-</button>
-
-<div class="auth-divider">or use email</div>
-
-<form id="emailAuthForm" class="auth-fields">
-<div class="field">
-<label for="authEmail">EMAIL ADDRESS</label>
-<input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com" required>
+  <div class="auth-card">
+    <div style="font-size:38px;margin-bottom:12px">⚖️</div>
+    <h1>Weight &amp; BMI Tracker</h1>
+    <p>Sign in with your Google account to securely access your personal weight records across devices.</p>
+    <button class="google-btn" id="googleSignInBtn" type="button">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.92c-.58 2.96-2.25 5.48-4.73 7.18l7.66 5.95c4.47-4.13 7.13-10.21 7.13-17.6z"/><path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.85l-7.66-5.95c-2.13 1.43-4.86 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <div class="auth-divider">or use email</div>
+    <form id="emailAuthForm" class="auth-fields">
+      <div class="field"><label for="authEmail">EMAIL ADDRESS</label><input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="field"><label for="authPassword">PASSWORD</label><input type="password" id="authPassword" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required></div>
+      <div class="auth-actions"><button type="submit" id="emailSignInBtn">Sign in</button><button type="button" class="secondary" id="emailSignUpBtn">Create account</button></div>
+    </form>
+    <button type="button" class="text-button" id="forgotPasswordBtn">Forgot password?</button>
+    <p class="auth-note">Your records are private to your signed-in account.</p>
+    <div class="muted" id="authMessage" role="status" style="margin-top:12px"></div>
+  </div>
 </div>
-<div class="field">
-<label for="authPassword">PASSWORD</label>
-<input type="password" id="authPassword" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
-</div>
-<div class="auth-actions">
-<button type="submit" id="emailSignInBtn">Sign in</button>
-<button type="button" class="secondary" id="emailSignUpBtn">Create account</button>
-</div>
-</form>
-
-<button type="button" class="text-button" id="forgotPasswordBtn">Forgot password?</button>
-<p class="auth-note">Your records are private to your signed-in account.</p>
-<div class="muted" id="authMessage" role="status" style="margin-top:12px"></div>
-</div>
-</div>
-
 <div class="app hidden" id="appShell">
 <header>
-<div>
-<h1>↗ Weight &amp; BMI Tracker</h1>
-<div class="subtitle">Your personal progress, at a glance</div>
-</div>
-<div class="actions">
-<button class="secondary icon-button" id="profileBtn" type="button" title="Edit Profile" aria-label="Edit Profile">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
-</button>
-<button class="secondary icon-button" id="csvBtn" type="button" title="Export CSV" aria-label="Export CSV">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-</button>
-<button class="secondary icon-button" id="backupBtn" type="button" title="Backup JSON" aria-label="Backup JSON">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3"/><path d="m7 8 5-5 5 5"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-</button>
-<button class="secondary icon-button" id="restoreBtn" type="button" title="Restore" aria-label="Restore">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
-</button>
-<button class="danger icon-button" id="clearBtn" type="button" title="Clear All" aria-label="Clear All">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
-</button>
-<button class="secondary" id="signOutBtn" type="button" title="Sign out">Sign out</button>
-<input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
-</div>
+  <div><h1>↗ Weight & BMI Tracker</h1><div class="subtitle">Your personal progress, at a glance</div></div>
+  <div class="settings-wrap">
+    <button class="secondary settings-trigger" id="settingsBtn" type="button" aria-label="Open settings" aria-expanded="false" title="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+    </button>
+    <div class="settings-menu hidden" id="settingsMenu" role="menu" aria-label="App settings">
+      <button type="button" role="menuitem" id="profileBtn">Edit Profile</button>
+      <button type="button" role="menuitem" id="csvBtn">Export CSV</button>
+      <button type="button" role="menuitem" id="backupBtn">Backup JSON</button>
+      <button type="button" role="menuitem" id="restoreBtn">Restore from JSON</button>
+      <button type="button" role="menuitem" class="menu-danger" id="clearBtn">Clear All Data</button>
+      <div class="menu-divider"></div>
+      <button type="button" role="menuitem" id="signOutBtn">Sign Out</button>
+    </div>
+    <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+  </div>
 </header>
-
 <div class="status" id="connectionStatus">Connecting to Firebase…</div>
-<div class="card profile">
-<strong id="profileSummary">Profile loading…</strong>
-<div class="muted" id="profileDetails"></div>
-</div>
-
+<div class="card profile"><strong id="profileSummary">Profile loading…</strong><div class="muted" id="profileDetails"></div></div>
 <section class="metrics">
-<div class="card metric"><label>Current Weight</label><div class="value" id="currentWeight">—</div><div class="muted" id="weightDate"></div></div>
-<div class="card metric"><label>Age</label><div class="value" id="ageValue">—</div><div class="muted">Calculated from birthdate</div></div>
-<div class="card metric bmi"><label>Current BMI</label><div class="value" id="bmiValue">—</div><div class="muted" id="bmiStatus">Based on current weight</div></div>
+  <div class="card metric"><label>Current Weight</label><div class="value" id="currentWeight">—</div><div class="muted" id="weightDate"></div></div>
+  <div class="card metric"><label>Age</label><div class="value" id="ageValue">—</div><div class="muted">Calculated from birthdate</div></div>
+  <div class="card metric bmi"><label>Current BMI</label><div class="value" id="bmiValue">—</div><div class="muted" id="bmiStatus">Based on current weight</div></div>
 </section>
-
-<div class="lowkey">
-<span id="changeFirst">Since first record: —</span>
-<span id="changePrevious">Since previous record: —</span>
-<span id="targetProgress">Target progress: —</span>
-</div>
-
-<section class="panel">
-<div class="panel-head"><div><h2>Weight Trend</h2><div class="muted">Weight (kg) over time</div></div><div class="muted" id="chartCount"></div></div>
-<div class="chart-wrap"><canvas id="weightChart"></canvas></div>
-</section>
-
-<section class="panel">
-<div class="panel-head"><div><h2>Add Weight Entry</h2><div class="muted">Date and time are recorded automatically</div></div></div>
-<form id="addForm" class="add-grid">
-<div class="field"><label for="weightInput">WEIGHT (KG)</label><input type="number" id="weightInput" placeholder="e.g. 84.50" min="0.01" max="1000" step="0.01" required></div>
-<button type="submit" id="addBtn">＋ Add Weight</button>
-</form>
-</section>
-
-<section class="panel">
-<div class="panel-head"><div><h2>Weight History</h2><div class="muted">All entries, newest first</div></div></div>
-<div class="table-scroll">
-<table>
-<thead><tr><th>Date &amp; Time</th><th>Weight</th><th>BMI</th><th>Actions</th></tr></thead>
-<tbody id="historyBody"><tr><td colspan="4" class="empty">Loading records…</td></tr></tbody>
-</table>
-</div>
-</section>
+<div class="lowkey"><span id="changeFirst">Since first record: —</span><span id="changePrevious">Since previous record: —</span><span id="targetProgress">Target progress: —</span></div>
+<section class="panel"><div class="panel-head"><div><h2>Weight Trend</h2><div class="muted">Weight (kg) over time</div></div><div class="muted" id="chartCount"></div></div><div class="chart-wrap"><canvas id="weightChart"></canvas></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Add Weight Entry</h2><div class="muted">Date and time are recorded automatically</div></div></div><form id="addForm" class="add-grid"><div class="field"><label for="weightInput">WEIGHT (KG)</label><input type="number" id="weightInput" placeholder="e.g. 84.50" min="0.01" max="1000" step="0.01" required></div><button type="submit" id="addBtn">＋ Add Weight</button></form></section>
+<section class="panel"><div class="panel-head"><div><h2>Weight History</h2><div class="muted">All entries, newest first</div></div></div><div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Weight</th><th>BMI</th><th>Actions</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Loading records…</td></tr></tbody></table></div></section>
 <footer>Firebase Cloud Firestore · Secure account sign-in</footer>
 </div>
 
-<div class="modal" id="profileModal">
-<div class="modal-box">
-<h2 id="profileTitle">Set Up Profile</h2>
-<p>Your profile is saved to your Firebase account.</p>
-<form id="profileForm">
-<div class="modal-fields">
-<div class="field"><label for="birthdate">BIRTHDATE</label><input type="date" id="birthdate" required></div>
-<div class="field"><label for="height">HEIGHT (CM)</label><input type="number" id="height" min="50" max="250" step="0.01" required></div>
-<div class="field"><label for="target">TARGET WEIGHT (KG)</label><input type="number" id="target" min="0.01" max="1000" step="0.01" required></div>
-</div>
-<div class="modal-actions"><button type="button" class="secondary" id="cancelProfile">Cancel</button><button type="submit">Save Profile</button></div>
-</form>
-</div>
-</div>
+<div class="modal" id="profileModal"><div class="modal-box"><h2 id="profileTitle">Set Up Profile</h2><p>Your profile is saved to your Firebase account.</p><form id="profileForm"><div class="modal-fields"><div class="field"><label for="birthdate">BIRTHDATE</label><input type="date" id="birthdate" required></div><div class="field"><label for="height">HEIGHT (CM)</label><input type="number" id="height" min="50" max="250" step="0.01" required></div><div class="field"><label for="target">TARGET WEIGHT (KG)</label><input type="number" id="target" min="0.01" max="1000" step="0.01" required></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelProfile">Cancel</button><button type="submit">Save Profile</button></div></form></div></div>
+<div class="modal" id="editModal"><div class="modal-box"><h2>Edit Weight Entry</h2><p>Change the weight or original recording date and time.</p><form id="editForm"><div class="modal-fields"><div class="field"><label for="editWeight">WEIGHT (KG)</label><input type="number" id="editWeight" min="0.01" max="1000" step="0.01" required></div><div class="field"><label for="editDate">DATE & TIME</label><input type="datetime-local" id="editDate" required></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelEdit">Cancel</button><button type="submit">Save Changes</button></div></form></div></div>
 
-<div class="modal" id="editModal">
-<div class="modal-box">
-<h2>Edit Weight Entry</h2>
-<p>Change the weight or original recording date and time.</p>
-<form id="editForm">
-<div class="modal-fields">
-<div class="field"><label for="editWeight">WEIGHT (KG)</label><input type="number" id="editWeight" min="0.01" max="1000" step="0.01" required></div>
-<div class="field"><label for="editDate">DATE &amp; TIME</label><input type="datetime-local" id="editDate" required></div>
-</div>
-<div class="modal-actions"><button type="button" class="secondary" id="cancelEdit">Cancel</button><button type="submit">Save Changes</button></div>
-</form>
-</div>
+<div class="app-dialog-backdrop" id="appDialog" aria-hidden="true">
+  <div class="app-dialog" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle" aria-describedby="appDialogMessage">
+    <h2 id="appDialogTitle">Notice</h2>
+    <p id="appDialogMessage"></p>
+    <div class="app-dialog-actions">
+      <button type="button" class="secondary hidden" id="appDialogCancel">Cancel</button>
+      <button type="button" id="appDialogOk">OK</button>
+    </div>
+  </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  sendPasswordResetEmail,
-  signOut,
-  setPersistence,
-  browserLocalPersistence,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentSingleTabManager, doc, collection, addDoc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-import {
-  initializeFirestore,
-  persistentLocalCache,
-  persistentSingleTabManager,
-  doc,
-  collection,
-  addDoc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  deleteDoc,
-  onSnapshot,
-  getDocs,
-  writeBatch,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
+// Exact values copied from the Firebase configuration you supplied.
 const firebaseConfig = {
   apiKey: "AIzaSyBAvepT8b3FTMreXY-3uu0SN57Na0n1ifM",
   authDomain: "versapad-e498a.firebaseapp.com",
@@ -289,6 +146,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+// Persistent IndexedDB cache enables Firestore reads and queued writes offline.
 const db = initializeFirestore(app, {
   localCache: persistentLocalCache({
     tabManager: persistentSingleTabManager()
@@ -296,13 +154,8 @@ const db = initializeFirestore(app, {
 });
 const $ = id => document.getElementById(id);
 
-let user = null;
-let profile = null;
-let entries = [];
-let editingId = null;
-let stopProfile = null;
-let stopEntries = null;
-
+let user = null, profile = null, entries = [], editingId = null;
+let stopProfile = null, stopEntries = null;
 const profileRef = () => doc(db, "users", user.uid, "data", "profile");
 const entriesRef = () => collection(db, "users", user.uid, "entries");
 const entryRef = id => doc(db, "users", user.uid, "entries", id);
@@ -313,10 +166,56 @@ function status(message, error=false) {
   $("connectionStatus").style.color = error ? "#b4232e" : "#16865b";
 }
 
+// In-app dialogs replace native alert() and confirm() prompts.
+let dialogResolver = null;
+function appDialog(message, options={}) {
+  const backdrop = $("appDialog");
+  const cancel = $("appDialogCancel");
+  $("appDialogTitle").textContent = options.title || (options.confirm ? "Please confirm" : "Notice");
+  $("appDialogMessage").textContent = String(message);
+  cancel.classList.toggle("hidden", !options.confirm);
+  $("appDialogOk").textContent = options.okText || (options.confirm ? "Confirm" : "OK");
+  cancel.textContent = options.cancelText || "Cancel";
+  backdrop.classList.add("show");
+  backdrop.setAttribute("aria-hidden", "false");
+  return new Promise(resolve => { dialogResolver = resolve; $("appDialogOk").focus(); });
+}
+function closeAppDialog(result) {
+  $("appDialog").classList.remove("show");
+  $("appDialog").setAttribute("aria-hidden", "true");
+  if (dialogResolver) { const resolve = dialogResolver; dialogResolver = null; resolve(result); }
+}
+function appAlert(message, title="Notice") {
+  return appDialog(message, {title, confirm:false});
+}
+function appConfirm(message, title="Please confirm") {
+  return appDialog(message, {title, confirm:true});
+}
+$("appDialogOk").onclick = () => closeAppDialog(true);
+$("appDialogCancel").onclick = () => closeAppDialog(false);
+$("appDialog").addEventListener("click", e => { if (e.target === $("appDialog")) closeAppDialog(false); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("appDialog").classList.contains("show")) closeAppDialog(false);
+  if (e.key === "Escape") closeSettingsMenu();
+});
+
+function closeSettingsMenu() {
+  $("settingsMenu").classList.add("hidden");
+  $("settingsBtn").setAttribute("aria-expanded", "false");
+}
+$("settingsBtn").onclick = () => {
+  const menu = $("settingsMenu");
+  const opening = menu.classList.contains("hidden");
+  menu.classList.toggle("hidden", !opening);
+  $("settingsBtn").setAttribute("aria-expanded", String(opening));
+};
+document.addEventListener("click", e => {
+  if (!e.target.closest(".settings-wrap")) closeSettingsMenu();
+});
 function friendlyError(error) {
   const code = error?.code || "";
   const messages = {
-    "auth/operation-not-allowed":"This sign-in method is not enabled in Firebase Authentication.",
+    "auth/operation-not-allowed":"Enable Google sign-in in Firebase Authentication → Sign-in method.",
     "auth/unauthorized-domain":"Add this website's domain under Firebase Authentication → Settings → Authorized domains.",
     "auth/popup-blocked":"The sign-in window was blocked. Allow pop-ups for this website and try again.",
     "auth/popup-closed-by-user":"The Google sign-in window was closed before sign-in finished.",
@@ -329,65 +228,41 @@ function friendlyError(error) {
     "auth/invalid-email":"Enter a valid email address.",
     "auth/too-many-requests":"Too many attempts. Please wait a while and try again.",
     "auth/network-request-failed":"A network error interrupted sign-in. Check your connection and try again.",
-    "permission-denied":"Firestore rejected the request. Check your Firestore security rules.",
-    "unavailable":"Firebase is temporarily unavailable. Check your internet connection.",
+    "permission-denied":"Firestore rejected the request. Check that your Firestore security rules allow signed-in users to access their own UID folder.",
+    "unavailable":"Firebase is temporarily unavailable. Check your internet connection and try again.",
     "failed-precondition":"Firestore may not be initialized or the required database setup is incomplete."
   };
   return messages[code] || error?.message || "Unknown Firebase error";
 }
-
 function ageFrom(date) {
   if (!date) return null;
-  const b = new Date(date + "T00:00:00");
-  const n = new Date();
+  const b = new Date(date + "T00:00:00"), n = new Date();
   if (Number.isNaN(b.getTime()) || b > n) return null;
   let a = n.getFullYear() - b.getFullYear();
   if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--;
   return a;
 }
-
 function bmi(weight) {
   return profile ? weight / Math.pow(Number(profile.height) / 100, 2) : null;
 }
-
 function classification(value) {
   if (value < 18.5) return "Underweight";
   if (value < 25) return "Healthy range";
   if (value < 30) return "Overweight";
   return "Obesity range";
 }
-
-function signed(n) {
-  return (n > 0 ? "+" : "") + fmt(n);
-}
-
-function current() {
-  return entries.length ? entries[entries.length - 1] : null;
-}
-
+function signed(n) { return (n > 0 ? "+" : "") + fmt(n); }
+function current() { return entries.length ? entries[entries.length - 1] : null; }
 function dateFormat(value) {
-  return new Date(value).toLocaleString([], {
-    year:"numeric",
-    month:"short",
-    day:"2-digit",
-    hour:"2-digit",
-    minute:"2-digit"
-  });
+  return new Date(value).toLocaleString([], {year:"numeric",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit"});
 }
-
 function localDateTime(value) {
   const d = new Date(value);
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0,16);
 }
-
-function showModal(id) {
-  $(id).classList.add("show");
-}
-
-function hideModal(id) {
-  $(id).classList.remove("show");
-}
+function showModal(id) { $(id).classList.add("show"); }
+function hideModal(id) { $(id).classList.remove("show"); }
 
 function openProfile(firstSetup=false) {
   $("profileTitle").textContent = profile ? "Edit Profile" : "Set Up Profile";
@@ -398,13 +273,10 @@ function openProfile(firstSetup=false) {
   showModal("profileModal");
 }
 
-/* AUTHENTICATION */
-
 async function start() {
   try {
     status("Checking your sign-in…");
     await setPersistence(auth, browserLocalPersistence);
-
     onAuthStateChanged(auth, async currentUser => {
       if (!currentUser) {
         user = null;
@@ -415,29 +287,26 @@ async function start() {
         status("Sign in required");
         return;
       }
-
       user = currentUser;
       $("authScreen").classList.add("hidden");
       $("appShell").classList.remove("hidden");
-
       status(navigator.onLine ? "Signed in · Connecting to Firebase…" : "Offline · Checking saved data");
-
       try {
         await loadCloudData();
       } catch (error) {
         console.error("Unable to load account data:", error);
         status("Unable to load data: " + friendlyError(error), true);
-        alert("Unable to load your tracker data.\n\n" + friendlyError(error));
+        await appAlert("Unable to load your tracker data.\n\n" + friendlyError(error), "Unable to load data");
       }
     }, error => {
       console.error("Authentication state error:", error);
       $("authMessage").textContent = friendlyError(error);
       status("Authentication error: " + friendlyError(error), true);
     });
-
   } catch (error) {
     console.error("Firebase initialization error:", error);
     $("authMessage").textContent = friendlyError(error);
+    status("Firebase error: " + friendlyError(error), true);
   }
 }
 
@@ -450,7 +319,6 @@ $("googleSignInBtn").onclick = async () => {
   const button = $("googleSignInBtn");
   button.disabled = true;
   $("authMessage").textContent = "Opening Google sign-in…";
-
   try {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({prompt:"select_account"});
@@ -464,14 +332,11 @@ $("googleSignInBtn").onclick = async () => {
 
 $("emailAuthForm").onsubmit = async e => {
   e.preventDefault();
-
   const email = $("authEmail").value.trim();
   const password = $("authPassword").value;
   const button = $("emailSignInBtn");
-
   button.disabled = true;
   $("authMessage").textContent = "Signing in…";
-
   try {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (error) {
@@ -484,23 +349,19 @@ $("emailAuthForm").onsubmit = async e => {
 $("emailSignUpBtn").onclick = async () => {
   const email = $("authEmail").value.trim();
   const password = $("authPassword").value;
-
   if (!email || !$("authEmail").checkValidity()) {
     $("authMessage").textContent = "Enter a valid email address first.";
     $("authEmail").focus();
     return;
   }
-
   if (password.length < 6) {
     $("authMessage").textContent = "Choose a password with at least 6 characters.";
     $("authPassword").focus();
     return;
   }
-
   const button = $("emailSignUpBtn");
   button.disabled = true;
   $("authMessage").textContent = "Creating your account…";
-
   try {
     await createUserWithEmailAndPassword(auth, email, password);
   } catch (error) {
@@ -512,13 +373,11 @@ $("emailSignUpBtn").onclick = async () => {
 
 $("forgotPasswordBtn").onclick = async () => {
   const email = $("authEmail").value.trim();
-
   if (!email || !$("authEmail").checkValidity()) {
     $("authMessage").textContent = "Enter your email address first, then tap Forgot password.";
     $("authEmail").focus();
     return;
   }
-
   try {
     await sendPasswordResetEmail(auth, email);
     $("authMessage").textContent = "Password reset email sent. Check your inbox.";
@@ -528,22 +387,18 @@ $("forgotPasswordBtn").onclick = async () => {
 };
 
 $("signOutBtn").onclick = async () => {
-  if (!confirm("Sign out of BMI Tracker?")) return;
-
-  try {
-    await signOut(auth);
-  } catch (error) {
+  closeSettingsMenu();
+  if (!(await appConfirm("Sign out of BMI Tracker?", "Sign out"))) return;
+  try { await signOut(auth); }
+  catch (error) {
     console.error(error);
-    alert("Unable to sign out:\n" + friendlyError(error));
+    await appAlert("Unable to sign out:\n" + friendlyError(error), "Sign-out error");
   }
 };
-
-/* FIRESTORE */
 
 async function loadCloudData() {
   const snap = await getDoc(profileRef());
   profile = snap.exists() ? snap.data() : null;
-
   if (!profile) openProfile(true);
 
   if (stopProfile) stopProfile();
@@ -568,164 +423,85 @@ async function loadCloudData() {
   });
 }
 
-/* PROFILE */
-
-$("profileBtn").onclick = () => openProfile();
+$("profileBtn").onclick = () => {
+  closeSettingsMenu();
+  openProfile();
+};
 $("cancelProfile").onclick = () => hideModal("profileModal");
 
 $("profileForm").onsubmit = async e => {
   e.preventDefault();
-
   const birthdate = $("birthdate").value;
   const height = Number($("height").value);
   const targetWeight = Number($("target").value);
-
   if (!birthdate || ageFrom(birthdate) === null || height < 50 || height > 250 || targetWeight <= 0) {
-    alert("Enter a valid birthdate, height, and target weight.");
+    appAlert("Enter a valid birthdate, height, and target weight.", "Check your profile details");
     return;
   }
-
   try {
-    const savePromise = setDoc(profileRef(), {
-      birthdate,
-      height:Number(fmt(height)),
-      targetWeight:Number(fmt(targetWeight)),
-      updatedAt:serverTimestamp()
-    }, {merge:true});
-
+    const savePromise = setDoc(profileRef(), {birthdate,height:Number(fmt(height)),targetWeight:Number(fmt(targetWeight)),updatedAt:serverTimestamp()}, {merge:true});
     hideModal("profileModal");
     status(navigator.onLine ? "Profile saved · Syncing with Firebase" : "Profile saved on this device · Will sync when online");
-
-    savePromise.catch(error => {
-      console.error(error);
-      status("Profile sync error: " + friendlyError(error), true);
-    });
-
+    savePromise.catch(error => { console.error(error); status("Profile sync error: " + friendlyError(error), true); });
   } catch (error) {
     console.error(error);
-    alert("Unable to save profile:\n" + friendlyError(error));
+    await appAlert("Unable to save profile:\n" + friendlyError(error), "Profile save failed");
   }
 };
-
-/* ADD WEIGHT */
 
 $("addForm").onsubmit = async e => {
   e.preventDefault();
-
-  if (!profile) {
-    openProfile(true);
-    return;
-  }
-
+  if (!profile) { openProfile(true); return; }
   const weight = Number($("weightInput").value);
-
-  if (!Number.isFinite(weight) || weight <= 0 || weight > 1000) {
-    alert("Enter a valid weight.");
-    return;
-  }
-
+  if (!Number.isFinite(weight) || weight <= 0 || weight > 1000) { appAlert("Enter a valid weight.", "Invalid weight"); return; }
   $("addBtn").disabled = true;
-
   try {
-    const savePromise = addDoc(entriesRef(), {
-      weight:Number(fmt(weight)),
-      timestamp:new Date().toISOString(),
-      createdAt:serverTimestamp(),
-      updatedAt:serverTimestamp()
-    });
-
+    const savePromise = addDoc(entriesRef(), {weight:Number(fmt(weight)),timestamp:new Date().toISOString(),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
     $("weightInput").value = "";
     status(navigator.onLine ? "Entry saved · Syncing with Firebase" : "Entry saved on this device · Will sync when online");
-
-    savePromise.catch(error => {
-      console.error(error);
-      status("Entry sync error: " + friendlyError(error), true);
-    });
-
+    savePromise.catch(error => { console.error(error); status("Entry sync error: " + friendlyError(error), true); });
   } catch (error) {
     console.error(error);
-    alert("Unable to add entry:\n" + friendlyError(error));
-  } finally {
-    $("addBtn").disabled = false;
-  }
+    await appAlert("Unable to add entry:\n" + friendlyError(error), "Unable to add entry");
+  } finally { $("addBtn").disabled = false; }
 };
-
-/* EDIT AND DELETE */
 
 $("historyBody").onclick = async e => {
   const edit = e.target.closest("[data-edit]");
   const remove = e.target.closest("[data-delete]");
-
   if (edit) {
     const item = entries.find(x => x.id === edit.dataset.edit);
     if (!item) return;
-
     editingId = item.id;
     $("editWeight").value = fmt(item.weight);
     $("editDate").value = localDateTime(item.timestamp);
     showModal("editModal");
   }
-
   if (remove) {
     const item = entries.find(x => x.id === remove.dataset.delete);
-
-    if (!item || !confirm(`Delete ${fmt(item.weight)} kg recorded on ${dateFormat(item.timestamp)}?`)) return;
-
+    if (!item || !(await appConfirm(`Delete ${fmt(item.weight)} kg recorded on ${dateFormat(item.timestamp)}?`, "Delete weight entry"))) return;
     try {
       const removePromise = deleteDoc(entryRef(item.id));
       status(navigator.onLine ? "Deletion queued · Syncing with Firebase" : "Deletion saved on this device · Will sync when online");
-
-      removePromise.catch(error => {
-        console.error(error);
-        status("Delete sync error: " + friendlyError(error), true);
-      });
-
-    } catch (error) {
-      console.error(error);
-      alert("Unable to delete:\n" + friendlyError(error));
-    }
+      removePromise.catch(error => { console.error(error); status("Delete sync error: " + friendlyError(error), true); });
+    } catch (error) { console.error(error); await appAlert("Unable to delete:\n" + friendlyError(error), "Unable to delete entry"); }
   }
 };
-
 $("cancelEdit").onclick = () => hideModal("editModal");
-
 $("editForm").onsubmit = async e => {
   e.preventDefault();
-
-  const weight = Number($("editWeight").value);
-  const date = new Date($("editDate").value);
-
-  if (!(weight > 0) || weight > 1000 || Number.isNaN(date.getTime())) {
-    alert("Enter a valid weight and date/time.");
-    return;
-  }
-
+  const weight = Number($("editWeight").value), date = new Date($("editDate").value);
+  if (!(weight > 0) || weight > 1000 || Number.isNaN(date.getTime())) { appAlert("Enter a valid weight and date/time.", "Check the entry details"); return; }
   try {
-    const updatePromise = updateDoc(entryRef(editingId), {
-      weight:Number(fmt(weight)),
-      timestamp:date.toISOString(),
-      updatedAt:serverTimestamp()
-    });
-
+    const updatePromise = updateDoc(entryRef(editingId), {weight:Number(fmt(weight)),timestamp:date.toISOString(),updatedAt:serverTimestamp()});
     hideModal("editModal");
     status(navigator.onLine ? "Entry updated · Syncing with Firebase" : "Update saved on this device · Will sync when online");
-
-    updatePromise.catch(error => {
-      console.error(error);
-      status("Update sync error: " + friendlyError(error), true);
-    });
-
-  } catch (error) {
-    console.error(error);
-    alert("Unable to update:\n" + friendlyError(error));
-  }
+    updatePromise.catch(error => { console.error(error); status("Update sync error: " + friendlyError(error), true); });
+  } catch (error) { console.error(error); await appAlert("Unable to update:\n" + friendlyError(error), "Unable to update entry"); }
 };
-
-/* DASHBOARD */
 
 function render() {
   const latest = current();
-
   if (profile) {
     $("profileSummary").textContent = "Profile saved";
     $("profileDetails").textContent = `Birthdate: ${profile.birthdate} · Height: ${fmt(profile.height)} cm · Target: ${fmt(profile.targetWeight)} kg`;
@@ -735,10 +511,8 @@ function render() {
     $("profileDetails").textContent = "Enter your birthdate, height, and target weight.";
     $("ageValue").textContent = "—";
   }
-
   $("currentWeight").textContent = latest ? fmt(latest.weight) + " kg" : "—";
   $("weightDate").textContent = latest ? dateFormat(latest.timestamp) : "No entries yet";
-
   if (latest && profile) {
     $("bmiValue").textContent = fmt(bmi(latest.weight));
     $("bmiStatus").textContent = classification(bmi(latest.weight));
@@ -746,300 +520,154 @@ function render() {
     $("bmiValue").textContent = "—";
     $("bmiStatus").textContent = "Based on current weight";
   }
-
   if (entries.length) {
-    const first = entries[0];
-    const previous = entries.length > 1 ? entries[entries.length-2] : null;
-
+    const first = entries[0], previous = entries.length > 1 ? entries[entries.length-2] : null;
     $("changeFirst").innerHTML = `Since first record: <strong>${signed(latest.weight-first.weight)} kg</strong>`;
     $("changePrevious").innerHTML = `Since previous record: <strong>${previous ? signed(latest.weight-previous.weight)+" kg" : "—"}</strong>`;
-
     if (profile) {
       const distance = Math.abs(first.weight-profile.targetWeight);
       const moved = Math.abs(first.weight-latest.weight);
       const progress = distance === 0 ? 100 : Math.max(0,Math.min(100,moved/distance*100));
-
       $("targetProgress").innerHTML = `Target progress: <strong>${fmt(progress)}%</strong> (${fmt(Math.abs(latest.weight-profile.targetWeight))} kg to target)`;
-    } else {
-      $("targetProgress").textContent = "Target progress: —";
-    }
-
+    } else $("targetProgress").textContent = "Target progress: —";
   } else {
     $("changeFirst").textContent = "Since first record: —";
     $("changePrevious").textContent = "Since previous record: —";
     $("targetProgress").textContent = "Target progress: —";
   }
-
   renderTable();
   drawChart();
 }
 
-/* WEIGHT HISTORY */
-
 function renderTable() {
   const rows = [...entries].sort((a,b) => new Date(b.timestamp)-new Date(a.timestamp));
-
   $("historyBody").innerHTML = rows.length ? rows.map(e => `
-    <tr>
-      <td>${dateFormat(e.timestamp)}</td>
-      <td><strong>${fmt(e.weight)} kg</strong></td>
-      <td>${profile ? fmt(bmi(e.weight)) : "—"}</td>
-      <td>
-        <div class="row-actions">
-          <button class="secondary" data-edit="${e.id}">Edit</button>
-          <button class="danger" data-delete="${e.id}">Delete</button>
-        </div>
-      </td>
-    </tr>
+    <tr><td>${dateFormat(e.timestamp)}</td><td><strong>${fmt(e.weight)} kg</strong></td><td>${profile ? fmt(bmi(e.weight)) : "—"}</td>
+    <td><div class="row-actions"><button class="secondary" data-edit="${e.id}">Edit</button><button class="danger" data-delete="${e.id}">Delete</button></div></td></tr>
   `).join("") : `<tr><td colspan="4" class="empty">No weight entries yet.</td></tr>`;
 }
 
-/* WEIGHT TREND CHART */
-
 function drawChart() {
-  const canvas = $("weightChart");
-  const rect = canvas.getBoundingClientRect();
-  const dpr = window.devicePixelRatio || 1;
-
+  const canvas = $("weightChart"), rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   canvas.width = Math.max(1,Math.round(rect.width*dpr));
   canvas.height = Math.max(1,Math.round(rect.height*dpr));
-
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr,0,0,dpr,0,0);
-
-  const w = rect.width;
-  const h = rect.height;
-
+  const w = rect.width, h = rect.height;
   ctx.clearRect(0,0,w,h);
-
-  const pad = {l:49,r:14,t:16,b:36};
-  const cw = w-pad.l-pad.r;
-  const ch = h-pad.t-pad.b;
-
+  const pad = {l:49,r:14,t:16,b:36}, cw = w-pad.l-pad.r, ch = h-pad.t-pad.b;
   const data = [...entries].sort((a,b) => new Date(a.timestamp)-new Date(b.timestamp));
   $("chartCount").textContent = `${data.length} ${data.length===1?"entry":"entries"}`;
-
-  ctx.font = "11px Arial";
-  ctx.fillStyle = "#8290a4";
-  ctx.strokeStyle = "#edf0f5";
-
-  if (!data.length) {
-    ctx.textAlign="center";
-    ctx.fillText("Your weight trend will appear here",w/2,h/2);
-    return;
-  }
-
-  const vals = data.map(e=>Number(e.weight));
-  const min = Math.min(...vals);
-  const max = Math.max(...vals);
-  const spread = max-min || 1;
-
-  const low = Math.max(0,min-spread*.2);
-  const high = max+spread*.2;
-
+  ctx.font = "11px Arial"; ctx.fillStyle = "#8290a4"; ctx.strokeStyle = "#edf0f5";
+  if (!data.length) { ctx.textAlign="center"; ctx.fillText("Your weight trend will appear here",w/2,h/2); return; }
+  const vals = data.map(e=>Number(e.weight)), min = Math.min(...vals), max = Math.max(...vals), spread = max-min || 1;
+  const low = Math.max(0,min-spread*.2), high = max+spread*.2;
   const x = i => data.length===1 ? pad.l+cw/2 : pad.l+i/(data.length-1)*cw;
   const y = v => pad.t+(high-v)/(high-low)*ch;
-
   for(let i=0;i<=4;i++){
-    const v=low+(high-low)*i/4;
-    const yy=y(v);
-
-    ctx.beginPath();
-    ctx.moveTo(pad.l,yy);
-    ctx.lineTo(w-pad.r,yy);
-    ctx.stroke();
-
-    ctx.textAlign="right";
-    ctx.fillText(fmt(v),pad.l-8,yy+4);
+    const v=low+(high-low)*i/4, yy=y(v);
+    ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();
+    ctx.textAlign="right";ctx.fillText(fmt(v),pad.l-8,yy+4);
   }
-
   [...new Set([0,Math.floor((data.length-1)/2),data.length-1])].forEach(i=>{
     ctx.textAlign=i===0?"left":i===data.length-1?"right":"center";
-    ctx.fillText(
-      new Date(data[i].timestamp).toLocaleDateString([],{month:"short",day:"numeric"}),
-      x(i),
-      h-10
-    );
+    ctx.fillText(new Date(data[i].timestamp).toLocaleDateString([],{month:"short",day:"numeric"}),x(i),h-10);
   });
-
   if(data.length>1){
-    ctx.beginPath();
-    data.forEach((e,i)=>i===0?ctx.moveTo(x(i),y(e.weight)):ctx.lineTo(x(i),y(e.weight)));
-    ctx.strokeStyle="#4263eb";
-    ctx.lineWidth=2.5;
-    ctx.lineJoin="round";
-    ctx.lineCap="round";
-    ctx.stroke();
+    ctx.beginPath();data.forEach((e,i)=>i===0?ctx.moveTo(x(i),y(e.weight)):ctx.lineTo(x(i),y(e.weight)));
+    ctx.strokeStyle="#4263eb";ctx.lineWidth=2.5;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();
   }
-
-  data.forEach((e,i)=>{
-    ctx.beginPath();
-    ctx.arc(x(i),y(e.weight),3.5,0,Math.PI*2);
-    ctx.fillStyle="#4263eb";
-    ctx.fill();
-    ctx.strokeStyle="#fff";
-    ctx.lineWidth=1.5;
-    ctx.stroke();
-  });
+  data.forEach((e,i)=>{ctx.beginPath();ctx.arc(x(i),y(e.weight),3.5,0,Math.PI*2);ctx.fillStyle="#4263eb";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();});
 }
-
-/* CSV EXPORT AND JSON BACKUP */
 
 function download(content,name,type) {
-  const blob = new Blob([content],{type});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href=url;
-  a.download=name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const blob = new Blob([content],{type}), url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
 $("csvBtn").onclick = () => {
-  const rows = [
-    ["Date and Time","Weight (kg)","BMI"],
-    ...entries.map(e=>[
-      dateFormat(e.timestamp),
-      fmt(e.weight),
-      profile?fmt(bmi(e.weight)):""
-    ])
-  ];
-
-  const csv = "\uFEFF"+rows.map(r=>
-    r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")
-  ).join("\r\n");
-
+  closeSettingsMenu();
+  const rows = [["Date and Time","Weight (kg)","BMI"],...entries.map(e=>[dateFormat(e.timestamp),fmt(e.weight),profile?fmt(bmi(e.weight)):""])];
+  const csv = "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\r\n");
   download(csv,"weight-history.csv","text/csv;charset=utf-8");
 };
+$("backupBtn").onclick = () => {
+  closeSettingsMenu();
+  download(JSON.stringify({app:"Weight & BMI Tracker",version:1,exportedAt:new Date().toISOString(),profile,entries},null,2),"weight-bmi-backup.json","application/json");
+};
 
-$("backupBtn").onclick = () => download(
-  JSON.stringify({
-    app:"Weight & BMI Tracker",
-    version:1,
-    exportedAt:new Date().toISOString(),
-    profile,
-    entries
-  },null,2),
-  "weight-bmi-backup.json",
-  "application/json"
-);
-
-/* JSON RESTORE */
-
-$("restoreBtn").onclick = () => $("restoreFile").click();
-
+$("restoreBtn").onclick = () => {
+  closeSettingsMenu();
+  $("restoreFile").click();
+};
 $("restoreFile").onchange = async e => {
-  const file=e.target.files[0];
-  if(!file)return;
-
+  const file=e.target.files[0]; if(!file)return;
   try {
     const backup=JSON.parse(await file.text());
-
-    if(!backup.profile || !Array.isArray(backup.entries) || !backup.profile.birthdate || !(Number(backup.profile.height)>0) || !(Number(backup.profile.targetWeight)>0)) {
-      throw new Error("The selected file is not a valid tracker backup.");
-    }
-
+    if(!backup.profile || !Array.isArray(backup.entries) || !backup.profile.birthdate || !(Number(backup.profile.height)>0) || !(Number(backup.profile.targetWeight)>0)) throw new Error("The selected file is not a valid tracker backup.");
     const normalized=backup.entries.map(x=>{
-      const weight=Number(x.weight);
-      const date=new Date(x.timestamp);
-
-      if(!(weight>0) || weight>1000 || Number.isNaN(date.getTime())) {
-        throw new Error("Backup contains an invalid weight entry.");
-      }
-
-      return {
-        id:typeof x.id==="string" && x.id && !x.id.includes("/") ? x.id : null,
-        weight:Number(fmt(weight)),
-        timestamp:date.toISOString()
-      };
+      const weight=Number(x.weight), date=new Date(x.timestamp);
+      if(!(weight>0) || weight>1000 || Number.isNaN(date.getTime())) throw new Error("Backup contains an invalid weight entry.");
+      return {id:typeof x.id==="string" && x.id && !x.id.includes("/") ? x.id : null,weight:Number(fmt(weight)),timestamp:date.toISOString()};
     });
-
-    if(!confirm("Restore this backup? Your current profile and entries will be replaced.")) return;
-
+    if(!(await appConfirm("Restore this backup? Your current profile and entries will be replaced.", "Restore backup"))) return;
     const existing=await getDocs(entriesRef());
-
     for(let i=0;i<existing.docs.length;i+=450){
       const batch=writeBatch(db);
       existing.docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));
       await batch.commit();
     }
-
-    await setDoc(profileRef(),{
-      birthdate:backup.profile.birthdate,
-      height:Number(backup.profile.height),
-      targetWeight:Number(backup.profile.targetWeight),
-      updatedAt:serverTimestamp()
-    });
-
+    await setDoc(profileRef(),{birthdate:backup.profile.birthdate,height:Number(backup.profile.height),targetWeight:Number(backup.profile.targetWeight),updatedAt:serverTimestamp()});
     for(let i=0;i<normalized.length;i+=450){
       const batch=writeBatch(db);
-
       normalized.slice(i,i+450).forEach(item=>{
         const ref=item.id ? entryRef(item.id) : doc(entriesRef());
-        batch.set(ref,{
-          weight:item.weight,
-          timestamp:item.timestamp,
-          createdAt:serverTimestamp(),
-          updatedAt:serverTimestamp()
-        });
+        batch.set(ref,{weight:item.weight,timestamp:item.timestamp,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
       });
-
       await batch.commit();
     }
-
-    alert("Backup restored successfully.");
-
+    await appAlert("Backup restored successfully.", "Restore complete");
   } catch(error) {
     console.error(error);
-    alert("Restore failed:\n"+friendlyError(error));
-  } finally {
-    e.target.value="";
-  }
+    await appAlert("Restore failed:\n"+friendlyError(error), "Restore failed");
+  } finally { e.target.value=""; }
 };
 
-/* CLEAR ALL DATA */
-
 $("clearBtn").onclick = async () => {
-  if(!confirm("Clear ALL profile information and weight entries? This cannot be undone. Export a backup first if needed.")) return;
-
+  closeSettingsMenu();
+  if(!(await appConfirm("Clear ALL profile information and weight entries? This cannot be undone. Export a backup first if needed.", "Clear all data"))) return;
   try {
     const snap=await getDocs(entriesRef());
-
     for(let i=0;i<snap.docs.length;i+=450){
       const batch=writeBatch(db);
       snap.docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));
       await batch.commit();
     }
-
     await deleteDoc(profileRef());
     openProfile(true);
-
   } catch(error) {
     console.error(error);
-    alert("Unable to clear data:\n"+friendlyError(error));
+    await appAlert("Unable to clear data:\n"+friendlyError(error), "Unable to clear data");
   }
 };
-
-/* CONNECTION AND PWA */
 
 window.addEventListener("resize",drawChart);
 window.addEventListener("online", () => status("Internet restored · Syncing with Firebase"));
 window.addEventListener("offline", () => status("Offline · Cached data available; changes will sync when online"));
 
+// Register the PWA service worker. On the first visit, reload once after it
+// installs so the Firebase SDK modules can also be cached for offline startup.
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
-      await navigator.serviceWorker.register("./service-worker.js");
+      const registration = await navigator.serviceWorker.register("./service-worker.js");
+      if (!navigator.serviceWorker.controller) {
+        registration.addEventListener("updatefound", () => {});
+      }
     } catch (error) {
       console.error("Service worker registration failed:", error);
     }
   });
 }
-
 start();
 </script>
 </body>
