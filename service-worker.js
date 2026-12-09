@@ -1,12 +1,13 @@
 
-const CACHE_NAME = "weight-bmi-tracker-v2.5.1";
+const CACHE_NAME = "weight-bmi-tracker-v2.5.2";
 
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./manifest.json?v=2.5.2",
+  "./icon-192.png?v=2.5.2",
+  "./icon-512.png?v=2.5.2",
+  "./favicon.ico?v=2.5.2"
 ];
 
 // Install: cache the main app files.
