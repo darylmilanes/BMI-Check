@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "weight-bmi-tracker-v2.2";
+const CACHE_NAME = "weight-bmi-tracker-v2.3";
 
 const APP_SHELL = [
   "./",
