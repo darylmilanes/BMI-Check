@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="BMI Tracker">
-<link rel="icon" type="image/x-icon" href="./favicon.ico">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/x-icon" href="./favicon.ico?v=2.5.2">
+<link rel="manifest" href="./manifest.json?v=2.5.2">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2.5.2">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2.5.2">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=2.5.2">
 <title>Weight & BMI Tracker</title>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#718096;--line:#e6eaf1;--blue:#4263eb;--green:#16865b;--red:#b4232e;--shadow:0 8px 28px rgba(25,42,70,.06)}
@@ -60,7 +60,7 @@ html,body{width:100%;min-width:0;overflow-x:hidden}
 @media(min-width:381px) and (max-width:699px){
   .actions{display:flex;flex-wrap:wrap}
 }
-/* v2.5.1 */
+/* v2.5.2 */
 .card,.panel,.modal-box,.auth-card,.app-dialog{border-radius:24px;box-shadow:none}
 button,input{border-radius:14px}input:focus{outline:1px solid var(--muted);outline-offset:0}
 .settings-menu{position:fixed;top:0;right:0;bottom:0;width:min(300px,85vw);border-radius:24px 0 0 24px;padding:calc(24px + env(safe-area-inset-top)) 16px;background:var(--card);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(22px);overflow:auto;box-shadow:-20px 0 80px #0003}
@@ -97,11 +97,11 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 </div>
 <div class="app hidden" id="appShell">
 <header>
-  <div><h1>BMI Check <small class="version24">v2.5.1</small></h1><div class="subtitle">Your personal progress, at a glance</div></div>
+  <div><h1>BMI Check <small class="version24">v2.5.2</small></h1><div class="subtitle">Your personal progress, at a glance</div></div>
   <button type="button" class="secondary icon-button" id="sync22" aria-label="Refresh app" title="Refresh app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></svg></button><div class="settings-wrap">
     <button class="secondary settings-trigger" id="settingsBtn" type="button" aria-label="Open settings" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="settings-menu hidden" id="settingsMenu" role="dialog" aria-modal="true" aria-label="App menu"><div class="menu-content25">
-      <h2 style="padding:12px">BMI Check · v2.5.1</h2><button type="button" id="navHome">Dashboard</button><button type="button" id="navAnalytics" hidden>Analytics</button><button type="button" id="navCalendar" hidden>Calendar</button><button type="button" id="navHistory" hidden>History</button><button type="button" id="simBtn">BMI Simulator</button><button type="button" id="shareBtn" hidden>Share progress</button><button type="button" id="themeBtn">Appearance: System</button><button type="button" id="refreshBtn">Refresh app</button><button type="button" id="installHelp">Install app</button><div class="menu-divider"></div><button type="button" role="menuitem" id="profileBtn">Edit Profile</button>
+      <h2 style="padding:12px">BMI Check · v2.5.2</h2><button type="button" id="navHome">Dashboard</button><button type="button" id="navAnalytics" hidden>Analytics</button><button type="button" id="navCalendar" hidden>Calendar</button><button type="button" id="navHistory" hidden>History</button><button type="button" id="simBtn">BMI Simulator</button><button type="button" id="shareBtn" hidden>Share progress</button><button type="button" id="themeBtn">Appearance: System</button><button type="button" id="refreshBtn">Refresh app</button><button type="button" id="installHelp">Install app</button><div class="menu-divider"></div><button type="button" role="menuitem" id="profileBtn">Edit Profile</button>
       <button type="button" role="menuitem" id="csvBtn">Export CSV</button><button type="button" id="importCsv">Import CSV</button><input type="file" id="csvFile" accept=".csv,text/csv" class="hidden">
       <button type="button" role="menuitem" id="backupBtn" hidden>Backup JSON</button>
       <button type="button" role="menuitem" id="restoreBtn" hidden>Restore from JSON</button>
@@ -123,7 +123,7 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 <section class="panel" id="goalPanel"><h2>Goal progress</h2><div class="goalbar"><i id="goalFill" style="width:0%"></i></div><div class="muted" id="goalText">No records yet</div><p class="muted" id="trendForecast"></p></section><section class="panel" id="analyticsPanel"><div class="panel-head"><div><h2>Weight Trend</h2><div class="muted">Weight (kg) over time</div></div><div class="muted" id="chartCount"></div></div><div class="range" id="rangeButtons"><button class="secondary" data-range="7" aria-pressed="false">7D</button><button class="secondary" data-range="14" aria-pressed="false">14D</button><button class="secondary" data-range="30" aria-pressed="false">30D</button><button class="secondary" data-range="90" aria-pressed="false">90D</button><button class="secondary" data-range="0" aria-pressed="true">All</button></div><div class="chart-wrap"><canvas id="weightChart"></canvas></div><div id="chartRead24" class="chart-read24" aria-live="polite">Slide across the chart to inspect entries.</div><p class="muted">Blue: weight · Green: 7-day average · Dashed: estimate · Dotted: target</p><div class="stats" id="analyticsStats"></div></section><section class="panel" id="calendarPanel"><div class="panel-head"><button class="secondary" id="prevMonth" aria-label="Previous month">‹</button><h2 id="monthTitle"></h2><button class="secondary" id="nextMonth" aria-label="Next month">›</button></div><div class="calendar" id="calendarGrid"></div><p class="muted">Highlighted dates have a weight entry.</p></section>
 <div class="modal" id="quickEntry"><div class="modal-box"><h2>New entry</h2><form id="addForm"><div class="modal-fields"><div class="field"><label for="weightInput">WEIGHT (KG)</label><input type="text" id="weightInput" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="00.00" required></div><div class="field"><label for="addDate">DATE & TIME</label><input type="datetime-local" id="addDate" required></div><div class="field"><label for="addWaist">WAIST (CM, OPTIONAL)</label><input id="addWaist" inputmode="text" type="text" min="1" max="300" step="0.1"></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelAdd">Cancel</button><button id="addBtn" type="submit">Save entry</button></div></form></div></div>
 <section class="panel" id="historyPanel"><div class="panel-head"><div><h2>Weight History</h2><div class="muted">All entries, newest first</div></div></div><div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Weight</th><th>BMI</th><th>Actions</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Loading records…</td></tr></tbody></table></div></section>
-<footer>BMI Check v2.5.1 · Firebase Cloud Firestore</footer><button class="fab" id="quickFab" aria-label="Add weight">+</button>
+<footer>BMI Check v2.5.2 · Firebase Cloud Firestore</footer><button class="fab" id="quickFab" aria-label="Add weight">+</button>
 </div>
 
 <div class="modal" id="welcome22"><div class="modal-box"><h2>Welcome to BMI Check</h2><p>Record measurements, review trends and manage your own goals. Use the plus button to add an entry. Your measurements are not a complete assessment of health.</p><label><input type="checkbox" id="skipWelcome22"> Do not show again</label><div class="modal-actions"><button id="welcomeDone22">Get started</button></div></div></div><div class="modal" id="simModal"><div class="modal-box"><h2>BMI simulator</h2><p>Explore hypothetical measurements without changing your records. Standard adult BMI is a screening measure only.</p><div class="modal-fields"><div class="field"><label for="simHeight">Height (cm)</label><input id="simHeight" type="number" min="50" max="250" step="0.1"></div><div class="field"><label for="simWeight">Weight (kg)</label><input id="simWeight" type="number" min="1" max="1000" step="0.1"></div></div><div class="value" id="simResult">—</div><p id="simRange"></p><div class="modal-actions"><button id="simClose">Done</button></div></div></div><div class="modal" id="profileModal"><div class="modal-box"><h2 id="profileTitle">Set Up Profile</h2><p>Your profile is saved to your Firebase account.</p><form id="profileForm"><div class="modal-fields"><div class="field"><label for="birthdate">BIRTHDATE</label><input type="date" id="birthdate" required></div><div class="field"><label for="height">HEIGHT (CM)</label><input type="number" id="height" min="50" max="250" step="0.01" required></div><div class="field"><label for="target">TARGET WEIGHT (KG)</label><input type="number" id="target" min="0.01" max="1000" step="0.01" required></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelProfile">Cancel</button><button type="submit">Save Profile</button></div></form></div></div>
