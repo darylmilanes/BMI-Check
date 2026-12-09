@@ -59,7 +59,7 @@ html,body{width:100%;min-width:0;overflow-x:hidden}
 @media(min-width:381px) and (max-width:699px){
   .actions{display:flex;flex-wrap:wrap}
 }
-/* v2.0 */
+/* v2.1 */
 .card,.panel,.modal-box,.auth-card,.app-dialog{border-radius:24px;box-shadow:none}
 button,input{border-radius:14px}input:focus{outline:1px solid var(--muted);outline-offset:0}
 .settings-menu{position:fixed;top:0;right:0;bottom:0;width:min(300px,85vw);border-radius:24px 0 0 24px;padding:calc(24px + env(safe-area-inset-top)) 16px;background:var(--card);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(22px);overflow:auto;box-shadow:-20px 0 80px #0003}
@@ -71,7 +71,7 @@ body:has(.settings-menu:not(.hidden)) .settings-wrap:before{content:"";position:
 .goalbar{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.goalbar i{display:block;height:100%;background:var(--blue)}
 .app{padding-bottom:100px}.table-scroll{max-height:360px;overflow:auto}.modal{backdrop-filter:blur(5px)}.modal-box{background:var(--card)}
 html[data-theme=dark]{--bg:#15171c;--card:#22252c;--text:#f1f3f7;--muted:#aab4c4;--line:#393e48;--blue:#536fe8;--shadow:none}html[data-theme=dark] input,html[data-theme=dark] .status,html[data-theme=dark] .auth-card,html[data-theme=dark] .app-dialog{background:var(--card);color:var(--text)}html[data-theme=dark] .app-dialog p{color:var(--muted)}
-</style>
+textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);border-radius:14px;padding:11px;background:var(--card);color:var(--text);resize:vertical}.calendar button{background:transparent;color:var(--text);padding:8px 0;min-height:44px}.calendar button.recorded{background:var(--blue);color:white}.settings-menu button.active{background:var(--line)}.row-actions button{min-width:44px;min-height:44px}.toast21{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:18px;z-index:110;max-width:90vw}.modal.show .modal-box{animation:enter21 .18s ease-out}@keyframes enter21{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}} </style>
 </head>
 <body>
 <div class="auth-screen" id="authScreen">
@@ -102,7 +102,7 @@ html[data-theme=dark]{--bg:#15171c;--card:#22252c;--text:#f1f3f7;--muted:#aab4c4
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
     </button>
     <div class="settings-menu hidden" id="settingsMenu" role="menu" aria-label="App settings">
-      <h2 style="padding:12px">BMI Check · v2.0</h2><button type="button" id="navHome">Dashboard</button><button type="button" id="navAnalytics">Analytics</button><button type="button" id="navCalendar">Calendar</button><button type="button" id="navHistory">History</button><button type="button" id="simBtn">BMI Simulator</button><button type="button" id="shareBtn">Share progress</button><button type="button" id="themeBtn">Appearance: System</button><button type="button" id="refreshBtn">Refresh app</button><div class="menu-divider"></div><button type="button" role="menuitem" id="profileBtn">Edit Profile</button>
+      <h2 style="padding:12px">BMI Check · v2.1</h2><button type="button" id="navHome">Dashboard</button><button type="button" id="navAnalytics">Analytics</button><button type="button" id="navCalendar">Calendar</button><button type="button" id="navHistory">History</button><button type="button" id="simBtn">BMI Simulator</button><button type="button" id="shareBtn">Share progress</button><button type="button" id="themeBtn">Appearance: System</button><button type="button" id="refreshBtn">Refresh app</button><button type="button" id="installHelp">Install app</button><div class="menu-divider"></div><button type="button" role="menuitem" id="profileBtn">Edit Profile</button>
       <button type="button" role="menuitem" id="csvBtn">Export CSV</button>
       <button type="button" role="menuitem" id="backupBtn">Backup JSON</button>
       <button type="button" role="menuitem" id="restoreBtn">Restore from JSON</button>
@@ -122,13 +122,13 @@ html[data-theme=dark]{--bg:#15171c;--card:#22252c;--text:#f1f3f7;--muted:#aab4c4
 </section>
 <div class="lowkey"><span id="changeFirst">Since first record: —</span><span id="changePrevious">Since previous record: —</span><span id="targetProgress">Target progress: —</span></div>
 <section class="panel" id="goalPanel"><h2>Goal progress</h2><div class="goalbar"><i id="goalFill" style="width:0%"></i></div><div class="muted" id="goalText">No records yet</div></section><section class="panel" id="analyticsPanel"><div class="panel-head"><div><h2>Weight Trend</h2><div class="muted">Weight (kg) over time</div></div><div class="muted" id="chartCount"></div></div><div class="range" id="rangeButtons"><button class="secondary" data-range="7" aria-pressed="false">7D</button><button class="secondary" data-range="14" aria-pressed="false">14D</button><button class="secondary" data-range="30" aria-pressed="false">30D</button><button class="secondary" data-range="90" aria-pressed="false">90D</button><button class="secondary" data-range="0" aria-pressed="true">All</button></div><div class="chart-wrap"><canvas id="weightChart"></canvas></div><p class="muted">Blue: recorded weight · Green: 7-day daily average</p><div class="stats" id="analyticsStats"></div></section><section class="panel" id="calendarPanel"><div class="panel-head"><button class="secondary" id="prevMonth" aria-label="Previous month">‹</button><h2 id="monthTitle"></h2><button class="secondary" id="nextMonth" aria-label="Next month">›</button></div><div class="calendar" id="calendarGrid"></div><p class="muted">Highlighted dates have a weight entry.</p></section>
-<section class="panel" id="quickEntry"><div class="panel-head"><div><h2>Add Weight Entry</h2><div class="muted">Date and time are recorded automatically</div></div></div><form id="addForm" class="add-grid"><div class="field"><label for="weightInput">WEIGHT (KG)</label><input type="number" id="weightInput" placeholder="e.g. 84.50" min="0.01" max="1000" step="0.01" required></div><button type="submit" id="addBtn">＋ Add Weight</button></form></section>
+<div class="modal" id="quickEntry"><div class="modal-box"><h2>New entry</h2><form id="addForm"><div class="modal-fields"><div class="field"><label for="weightInput">WEIGHT (KG)</label><input type="number" id="weightInput" min="0.01" max="1000" step="0.01" required></div><div class="field"><label for="addDate">DATE & TIME</label><input type="datetime-local" id="addDate" required></div><div class="field"><label for="addWaist">WAIST (CM, OPTIONAL)</label><input id="addWaist" type="number" min="1" max="300" step="0.1"></div><div class="field"><label for="addNotes">NOTES (OPTIONAL)</label><textarea id="addNotes" maxlength="1000" rows="2"></textarea></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelAdd">Cancel</button><button id="addBtn" type="submit">Save entry</button></div></form></div></div>
 <section class="panel" id="historyPanel"><div class="panel-head"><div><h2>Weight History</h2><div class="muted">All entries, newest first</div></div></div><div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Weight</th><th>BMI</th><th>Actions</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Loading records…</td></tr></tbody></table></div></section>
-<footer>BMI Check v2.0 · Firebase Cloud Firestore</footer><button class="fab" id="quickFab" aria-label="Add weight">+</button>
+<footer>BMI Check v2.1 · Firebase Cloud Firestore</footer><button class="fab" id="quickFab" aria-label="Add weight">+</button>
 </div>
 
 <div class="modal" id="simModal"><div class="modal-box"><h2>BMI simulator</h2><p>Explore hypothetical measurements without changing your records. Standard adult BMI is a screening measure only.</p><div class="modal-fields"><div class="field"><label for="simHeight">Height (cm)</label><input id="simHeight" type="number" min="50" max="250" step="0.1"></div><div class="field"><label for="simWeight">Weight (kg)</label><input id="simWeight" type="number" min="1" max="1000" step="0.1"></div></div><div class="value" id="simResult">—</div><p id="simRange"></p><div class="modal-actions"><button id="simClose">Done</button></div></div></div><div class="modal" id="profileModal"><div class="modal-box"><h2 id="profileTitle">Set Up Profile</h2><p>Your profile is saved to your Firebase account.</p><form id="profileForm"><div class="modal-fields"><div class="field"><label for="birthdate">BIRTHDATE</label><input type="date" id="birthdate" required></div><div class="field"><label for="height">HEIGHT (CM)</label><input type="number" id="height" min="50" max="250" step="0.01" required></div><div class="field"><label for="target">TARGET WEIGHT (KG)</label><input type="number" id="target" min="0.01" max="1000" step="0.01" required></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelProfile">Cancel</button><button type="submit">Save Profile</button></div></form></div></div>
-<div class="modal" id="editModal"><div class="modal-box"><h2>Edit Weight Entry</h2><p>Change the weight or original recording date and time.</p><form id="editForm"><div class="modal-fields"><div class="field"><label for="editWeight">WEIGHT (KG)</label><input type="number" id="editWeight" min="0.01" max="1000" step="0.01" required></div><div class="field"><label for="editDate">DATE & TIME</label><input type="datetime-local" id="editDate" required></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelEdit">Cancel</button><button type="submit">Save Changes</button></div></form></div></div>
+<div class="modal" id="editModal"><div class="modal-box"><h2>Edit Weight Entry</h2><p>Change the weight or original recording date and time.</p><form id="editForm"><div class="modal-fields"><div class="field"><label for="editWeight">WEIGHT (KG)</label><input type="number" id="editWeight" min="0.01" max="1000" step="0.01" required></div><div class="field"><label for="editDate">DATE & TIME</label><input type="datetime-local" id="editDate" required></div><div class="field"><label for="editWaist">WAIST (CM, OPTIONAL)</label><input id="editWaist" type="number" min="1" max="300" step="0.1"></div><div class="field"><label for="editNotes">NOTES (OPTIONAL)</label><textarea id="editNotes" maxlength="1000" rows="2"></textarea></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelEdit">Cancel</button><button type="submit">Save Changes</button></div></form></div></div>
 
 <div class="app-dialog-backdrop" id="appDialog" aria-hidden="true">
   <div class="app-dialog" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle" aria-describedby="appDialogMessage">
@@ -291,7 +291,7 @@ async function start() {
     await setPersistence(auth, browserLocalPersistence);
     onAuthStateChanged(auth, async currentUser => {
       if (!currentUser) {
-        user = null;
+        user = null; profile=null; entries=[]; editingId=null; hideModal("quickEntry"); hideModal("editModal"); hideModal("profileModal"); hideModal("simModal");
         if (stopProfile) stopProfile();
         if (stopEntries) stopEntries();
         $("appShell").classList.add("hidden");
@@ -468,8 +468,8 @@ $("addForm").onsubmit = async e => {
   if (!Number.isFinite(weight) || weight <= 0 || weight > 1000) { appAlert("Enter a valid weight.", "Invalid weight"); return; }
   $("addBtn").disabled = true;
   try {
-    const savePromise = addDoc(entriesRef(), {weight:Number(fmt(weight)),timestamp:new Date().toISOString(),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-    $("weightInput").value = "";
+    const savePromise = addDoc(entriesRef(), {weight:Number(fmt(weight)),timestamp:new Date($("addDate").value).toISOString(),...extraFields("add"),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+    $("weightInput").value = ""; hideModal("quickEntry"); toast21("Entry queued for sync");
     status(navigator.onLine ? "Entry saved · Syncing with Firebase" : "Entry saved on this device · Will sync when online");
     savePromise.catch(error => { console.error(error); status("Entry sync error: " + friendlyError(error), true); });
   } catch (error) {
@@ -485,7 +485,7 @@ $("historyBody").onclick = async e => {
     const item = entries.find(x => x.id === edit.dataset.edit);
     if (!item) return;
     editingId = item.id;
-    $("editWeight").value = fmt(item.weight);
+    $("editWeight").value = fmt(item.weight); $("editWaist").value=item.waist??""; $("editNotes").value=item.notes??"";
     $("editDate").value = localDateTime(item.timestamp);
     showModal("editModal");
   }
@@ -505,8 +505,8 @@ $("editForm").onsubmit = async e => {
   const weight = Number($("editWeight").value), date = new Date($("editDate").value);
   if (!(weight > 0) || weight > 1000 || Number.isNaN(date.getTime())) { appAlert("Enter a valid weight and date/time.", "Check the entry details"); return; }
   try {
-    const updatePromise = updateDoc(entryRef(editingId), {weight:Number(fmt(weight)),timestamp:date.toISOString(),updatedAt:serverTimestamp()});
-    hideModal("editModal");
+    const updatePromise = updateDoc(entryRef(editingId), {weight:Number(fmt(weight)),timestamp:date.toISOString(),...extraFields("edit"),updatedAt:serverTimestamp()});
+    hideModal("editModal"); toast21("Update queued for sync");
     status(navigator.onLine ? "Entry updated · Syncing with Firebase" : "Update saved on this device · Will sync when online");
     updatePromise.catch(error => { console.error(error); status("Update sync error: " + friendlyError(error), true); });
   } catch (error) { console.error(error); await appAlert("Unable to update:\n" + friendlyError(error), "Unable to update entry"); }
@@ -556,7 +556,7 @@ function renderTable() {
   const rows = [...entries].sort((a,b) => new Date(b.timestamp)-new Date(a.timestamp));
   $("historyBody").innerHTML = rows.length ? rows.map(e => `
     <tr><td>${dateFormat(e.timestamp)}</td><td><strong>${fmt(e.weight)} kg</strong></td><td>${profile ? fmt(bmi(e.weight)) : "—"}</td>
-    <td><div class="row-actions"><button class="secondary" data-edit="${e.id}">Edit</button><button class="danger" data-delete="${e.id}">Delete</button></div></td></tr>
+    <td><div class="row-actions"><button class="secondary" data-edit="${e.id}" aria-label="Edit entry">✎</button><button class="danger" data-delete="${e.id}" aria-label="Delete entry">×</button></div></td></tr>
   `).join("") : `<tr><td colspan="4" class="empty">No weight entries yet.</td></tr>`;
 }
 
@@ -604,15 +604,20 @@ const a=data[0],b=data.at(-1),days=a&&b?(new Date(b.timestamp)-new Date(a.timest
 const stats=[["Period change",a?signed(change)+" kg":"—"],["Weekly rate",days>=7?signed(change/days*7)+" kg":"—"],["Lowest",data.length?fmt(Math.min(...data.map(e=>e.weight)))+" kg":"—"],["7-day average",last?fmt(rolling(last))+" kg":"—"]];
 $("analyticsStats").innerHTML=stats.map(([k,v])=>'<div><span class="muted">'+k+'</span><strong>'+v+'</strong></div>').join("");
 renderCalendar();}
-function renderCalendar(){const y=month.getFullYear(),m=month.getMonth(),n=new Date(y,m+1,0).getDate(),offset=new Date(y,m,1).getDay(),recorded=new Set(entries.map(e=>dayKey(e.timestamp)));$("monthTitle").textContent=month.toLocaleDateString([], {month:"long",year:"numeric"});$("calendarGrid").innerHTML=["S","M","T","W","T","F","S"].map(d=>"<span>"+d+"</span>").join("")+"<span></span>".repeat(offset)+Array.from({length:n},(_,i)=>{const d=dayKey(new Date(y,m,i+1));return '<span class="'+(recorded.has(d)?"recorded ":"")+(d===dayKey(new Date())?"today":"")+'">'+(i+1)+'</span>';}).join("");}
+function renderCalendar(){const y=month.getFullYear(),m=month.getMonth(),n=new Date(y,m+1,0).getDate(),offset=new Date(y,m,1).getDay(),recorded=new Set(entries.map(e=>dayKey(e.timestamp)));$("monthTitle").textContent=month.toLocaleDateString([], {month:"long",year:"numeric"});$("calendarGrid").innerHTML=["S","M","T","W","T","F","S"].map(d=>"<span>"+d+"</span>").join("")+"<span></span>".repeat(offset)+Array.from({length:n},(_,i)=>{const d=dayKey(new Date(y,m,i+1));return '<button type="button" data-day="'+d+'" class="'+(recorded.has(d)?"recorded ":"")+(d===dayKey(new Date())?"today":"")+'">'+(i+1)+'</button>';}).join("");}
 $("rangeButtons").onclick=e=>{const b=e.target.closest("[data-range]");if(!b)return;rangeDays=Number(b.dataset.range);$("rangeButtons").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));drawChart();renderExtras();};
 $("prevMonth").onclick=()=>{month.setMonth(month.getMonth()-1);renderCalendar();};$("nextMonth").onclick=()=>{month.setMonth(month.getMonth()+1);renderCalendar();};
-for(const [id,target] of Object.entries({navHome:"appShell",navAnalytics:"analyticsPanel",navCalendar:"calendarPanel",navHistory:"historyPanel"}))$(id).onclick=()=>{closeSettingsMenu();$(target).scrollIntoView({behavior:"smooth"});};
-$("quickFab").onclick=()=>{$("quickEntry").scrollIntoView({behavior:"smooth",block:"center"});$("weightInput").focus({preventScroll:true});};
+for(const [id,target] of Object.entries({navHome:"appShell",navAnalytics:"analyticsPanel",navCalendar:"calendarPanel",navHistory:"historyPanel"}))$(id).onclick=()=>{closeSettingsMenu();document.querySelectorAll("#settingsMenu button.active").forEach(b=>b.classList.remove("active"));$(id).classList.add("active");$(target).scrollIntoView({behavior:"smooth"});};
+function extraFields(p){return {waist:$(p+"Waist").value?Number($(p+"Waist").value):null,notes:$(p+"Notes").value.trim()};}
+let toastTimer;function toast21(message){let el=$("toast21");if(!el){el=document.createElement("div");el.id="toast21";el.className="toast21";el.setAttribute("role","status");document.body.append(el);}el.textContent=message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3000);}
+function openAdd(day){if(!profile){openProfile(true);return;}$("addForm").reset();const now=localDateTime(new Date());$("addDate").value=day?day+now.slice(10):now;$("addDate").max=now;showModal("quickEntry");$("weightInput").focus();}
+$("quickFab").onclick=()=>openAdd();$("cancelAdd").onclick=()=>hideModal("quickEntry");$("quickEntry").onclick=e=>{if(e.target===$("quickEntry"))hideModal("quickEntry");};
+$("calendarGrid").onclick=async e=>{const b=e.target.closest("[data-day]");if(!b)return;const d=b.dataset.day;if(d>dayKey(new Date()))return;const list=entries.filter(x=>dayKey(x.timestamp)===d);if(!list.length||await appConfirm(list.map(x=>dateFormat(x.timestamp)+" · "+fmt(x.weight)+" kg").join("\n")+"\n\nAdd another measurement?","Measurements"))openAdd(d);};
+$("navHome").classList.add("active");
 function simulate(){const h=Number($("simHeight").value)/100,w=Number($("simWeight").value);$("simResult").textContent=h>=.5&&h<=2.5&&w>0&&w<=1000?fmt(w/h**2)+" · "+classification(w/h**2):"—";$("simRange").textContent=h>=.5&&h<=2.5?"Standard adult BMI range: "+fmt(18.5*h*h)+"–"+fmt(24.9*h*h)+" kg":"";}
 $("simBtn").onclick=()=>{closeSettingsMenu();$("simHeight").value=profile?.height||"";$("simWeight").value=current()?.weight||"";simulate();showModal("simModal");};$("simHeight").oninput=simulate;$("simWeight").oninput=simulate;$("simClose").onclick=()=>hideModal("simModal");$("simModal").onclick=e=>{if(e.target===$("simModal"))hideModal("simModal");};
 let theme=localStorage.getItem("bmi-theme")||"system";const media=matchMedia("(prefers-color-scheme: dark)");function applyTheme(){document.documentElement.dataset.theme=theme==="system"?(media.matches?"dark":"light"):theme;$("themeBtn").textContent="Appearance: "+theme;}applyTheme();media.addEventListener("change",applyTheme);$("themeBtn").onclick=()=>{theme=({system:"light",light:"dark",dark:"system"})[theme]||"system";localStorage.setItem("bmi-theme",theme);applyTheme();};
-$("refreshBtn").onclick=()=>location.reload();
+$("refreshBtn").onclick=()=>location.reload();$("installHelp").onclick=()=>{closeSettingsMenu();appAlert("iPhone: Safari → Share → Add to Home Screen.\nAndroid: Chrome menu → Install app or Add to Home screen.","Install BMI Check");};
 $("shareBtn").onclick=()=>{closeSettingsMenu();if(!current()){appAlert("Add a weight entry first.");return;}const c=document.createElement("canvas");c.width=900;c.height=650;const x=c.getContext("2d");x.fillStyle="#f5f7fb";x.fillRect(0,0,900,650);x.fillStyle="#172033";x.font="bold 42px Arial";x.fillText("BMI Check · Progress",40,70);x.font="30px Arial";x.fillText("Current weight: "+fmt(current().weight)+" kg",40,130);x.fillText("Change since first: "+signed(current().weight-entries[0].weight)+" kg",40,180);x.drawImage($("weightChart"),40,220,820,370);x.font="20px Arial";x.fillText(new Date().toLocaleDateString()+" · Selected chart period",40,625);c.toBlob(async blob=>{if(!blob)return;const file=new File([blob],"bmi-progress.png",{type:"image/png"});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return;}catch(e){if(e.name==="AbortError")return;}}download(blob,"bmi-progress.png","image/png");});};
 function download(content,name,type) {
   const blob = new Blob([content],{type}), url = URL.createObjectURL(blob), a = document.createElement("a");
@@ -620,7 +625,7 @@ function download(content,name,type) {
 }
 $("csvBtn").onclick = () => {
   closeSettingsMenu();
-  const rows = [["Date and Time","Weight (kg)","BMI"],...entries.map(e=>[dateFormat(e.timestamp),fmt(e.weight),profile?fmt(bmi(e.weight)):""])];
+  const rows = [["Date and Time","Weight (kg)","BMI","Waist (cm)","Notes"],...entries.map(e=>[dateFormat(e.timestamp),fmt(e.weight),profile?fmt(bmi(e.weight)):"",e.waist??"",e.notes??""])];
   const csv = "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\r\n");
   download(csv,"weight-history.csv","text/csv;charset=utf-8");
 };
@@ -641,7 +646,7 @@ $("restoreFile").onchange = async e => {
     const normalized=backup.entries.map(x=>{
       const weight=Number(x.weight), date=new Date(x.timestamp);
       if(!(weight>0) || weight>1000 || Number.isNaN(date.getTime())) throw new Error("Backup contains an invalid weight entry.");
-      return {id:typeof x.id==="string" && x.id && !x.id.includes("/") ? x.id : null,weight:Number(fmt(weight)),timestamp:date.toISOString()};
+      return {id:typeof x.id==="string" && x.id && !x.id.includes("/") ? x.id : null,weight:Number(fmt(weight)),timestamp:date.toISOString(),waist:Number(x.waist)>0&&Number(x.waist)<=300?Number(x.waist):null,notes:typeof x.notes==="string"?x.notes.slice(0,1000):""};
     });
     if(!(await appConfirm("Restore this backup? Your current profile and entries will be replaced.", "Restore backup"))) return;
     const existing=await getDocs(entriesRef());
@@ -655,7 +660,7 @@ $("restoreFile").onchange = async e => {
       const batch=writeBatch(db);
       normalized.slice(i,i+450).forEach(item=>{
         const ref=item.id ? entryRef(item.id) : doc(entriesRef());
-        batch.set(ref,{weight:item.weight,timestamp:item.timestamp,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+        batch.set(ref,{weight:item.weight,timestamp:item.timestamp,waist:item.waist,notes:item.notes,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
       });
       await batch.commit();
     }
